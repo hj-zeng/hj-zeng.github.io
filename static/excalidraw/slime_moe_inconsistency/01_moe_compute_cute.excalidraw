@@ -107,15 +107,15 @@
       "type": "text",
       "id": "m1_dispatch_t",
       "x": 78,
-      "y": 130,
+      "y": 128,
       "width": 604,
-      "height": 44,
-      "text": "① Dispatch（分发）\nRouter 算出每个 token 去往哪个专家，并把 token 发送到该专家所在 rank",
+      "height": 19,
+      "text": "① Dispatch（分发）",
       "originalText": "① Dispatch（分发）\nRouter 算出每个 token 去往哪个专家，并把 token 发送到该专家所在 rank",
       "fontSize": 15,
       "fontFamily": 1,
       "textAlign": "center",
-      "verticalAlign": "middle",
+      "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -136,50 +136,36 @@
       "lineHeight": 1.25
     },
     {
-      "type": "arrow",
-      "id": "m1_arrow1",
-      "x": 380,
-      "y": 184,
-      "width": 0,
-      "height": 26,
+      "type": "text",
+      "id": "m1_dispatch_t_b",
+      "x": 78,
+      "y": 151,
+      "width": 604,
+      "height": 19,
+      "text": "Router 算出每个 token 去往哪个专家，并把 token 发送到该专家所在 rank",
+      "originalText": "① Dispatch（分发）\nRouter 算出每个 token 去往哪个专家，并把 token 发送到该专家所在 rank",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 3,
+      "strokeWidth": 1,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
       "angle": 0,
-      "seed": 101009,
+      "seed": 101007,
       "version": 1,
-      "versionNonce": 101010,
+      "versionNonce": 1,
       "isDeleted": false,
       "groupIds": [],
-      "boundElements": null,
+      "boundElements": [],
       "link": null,
       "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          26
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m1_dispatch",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m1_combine",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "containerId": null,
+      "lineHeight": 1.25
     },
     {
       "type": "rectangle",
@@ -221,15 +207,15 @@
       "type": "text",
       "id": "m1_combine_t",
       "x": 106,
-      "y": 220,
+      "y": 218,
       "width": 604,
-      "height": 44,
-      "text": "② Combine（合并）\n专家计算完成，把 token 输出发回 token 原始所在 rank，恢复 batch 排布",
+      "height": 19,
+      "text": "② Combine（合并）",
       "originalText": "② Combine（合并）\n专家计算完成，把 token 输出发回 token 原始所在 rank，恢复 batch 排布",
       "fontSize": 15,
       "fontFamily": 1,
       "textAlign": "center",
-      "verticalAlign": "middle",
+      "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -247,6 +233,38 @@
       "link": null,
       "locked": false,
       "containerId": "m1_combine",
+      "lineHeight": 1.25
+    },
+    {
+      "type": "text",
+      "id": "m1_combine_t_b",
+      "x": 106,
+      "y": 241,
+      "width": 604,
+      "height": 19,
+      "text": "专家计算完成，把 token 输出发回 token 原始所在 rank，恢复 batch 排布",
+      "originalText": "② Combine（合并）\n专家计算完成，把 token 输出发回 token 原始所在 rank，恢复 batch 排布",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 101013,
+      "version": 1,
+      "versionNonce": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "containerId": null,
       "lineHeight": 1.25
     },
     {
@@ -323,7 +341,7 @@
       "text": "KeepTopK：每个 token 只被送到少数几个专家那里处理",
       "originalText": "KeepTopK：每个 token 只被送到少数几个专家那里处理",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -381,15 +399,15 @@
       "type": "text",
       "id": "m1_topk_t",
       "x": 106,
-      "y": 448,
+      "y": 446,
       "width": 604,
-      "height": 68,
-      "text": "Top-k 路由（加权合并）\n每个 token 同时送给 k 个专家，再根据它们的输出按权重加权合并\n→ 融合多个专家的知识，更灵活",
+      "height": 19,
+      "text": "Top-k 路由（加权合并）",
       "originalText": "Top-k 路由（加权合并）\n每个 token 同时送给 k 个专家，再根据它们的输出按权重加权合并\n→ 融合多个专家的知识，更灵活",
       "fontSize": 15,
       "fontFamily": 1,
       "textAlign": "center",
-      "verticalAlign": "middle",
+      "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -407,6 +425,38 @@
       "link": null,
       "locked": false,
       "containerId": "m1_topk",
+      "lineHeight": 1.25
+    },
+    {
+      "type": "text",
+      "id": "m1_topk_t_b",
+      "x": 106,
+      "y": 469,
+      "width": 604,
+      "height": 38,
+      "text": "每个 token 同时送给 k 个专家，再根据它们的输出按权重加权合并\n→ 融合多个专家的知识，更灵活",
+      "originalText": "Top-k 路由（加权合并）\n每个 token 同时送给 k 个专家，再根据它们的输出按权重加权合并\n→ 融合多个专家的知识，更灵活",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 101023,
+      "version": 1,
+      "versionNonce": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "containerId": null,
       "lineHeight": 1.25
     },
     {
@@ -507,52 +557,6 @@
       "lineHeight": 1.25
     },
     {
-      "type": "arrow",
-      "id": "m1_ar1",
-      "x": 230,
-      "y": 648,
-      "width": 50,
-      "height": 0,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 101031,
-      "version": 1,
-      "versionNonce": 101032,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          50,
-          0
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m1_x",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m1_router",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "triangle"
-    },
-    {
       "type": "rectangle",
       "id": "m1_router",
       "x": 280,
@@ -600,15 +604,15 @@
       "type": "text",
       "id": "m1_router_t",
       "x": 298,
-      "y": 632,
+      "y": 628,
       "width": 144,
-      "height": 32,
-      "text": "Router top-k\n选出 k 个专家",
+      "height": 16,
+      "text": "Router top-k",
       "originalText": "Router top-k\n选出 k 个专家",
       "fontSize": 13,
       "fontFamily": 1,
       "textAlign": "center",
-      "verticalAlign": "middle",
+      "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -629,96 +633,36 @@
       "lineHeight": 1.25
     },
     {
-      "type": "arrow",
-      "id": "m1_ar2",
-      "x": 300,
-      "y": 676,
-      "width": 0,
-      "height": 56,
+      "type": "text",
+      "id": "m1_router_t_b",
+      "x": 298,
+      "y": 648,
+      "width": 144,
+      "height": 16,
+      "text": "选出 k 个专家",
+      "originalText": "Router top-k\n选出 k 个专家",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 3,
+      "strokeWidth": 1,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
       "angle": 0,
-      "seed": 101037,
+      "seed": 101035,
       "version": 1,
-      "versionNonce": 101038,
+      "versionNonce": 1,
       "isDeleted": false,
       "groupIds": [],
-      "boundElements": null,
+      "boundElements": [],
       "link": null,
       "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          -120,
-          56
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m1_router",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m1_exa",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "circle"
-    },
-    {
-      "type": "arrow",
-      "id": "m1_ar3",
-      "x": 440,
-      "y": 676,
-      "width": 0,
-      "height": 56,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 101039,
-      "version": 1,
-      "versionNonce": 101040,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          90,
-          56
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m1_router",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m1_exb",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "diamond"
+      "containerId": null,
+      "lineHeight": 1.25
     },
     {
       "type": "rectangle",
@@ -793,98 +737,6 @@
       }
     },
     {
-      "type": "arrow",
-      "id": "m1_ar4",
-      "x": 160,
-      "y": 788,
-      "width": 0,
-      "height": 62,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 101049,
-      "version": 1,
-      "versionNonce": 101050,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          195,
-          62
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m1_exa",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m1_wsum",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "type": "arrow",
-      "id": "m1_ar5",
-      "x": 520,
-      "y": 788,
-      "width": 0,
-      "height": 62,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 101051,
-      "version": 1,
-      "versionNonce": 101052,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          -165,
-          62
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m1_exb",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m1_wsum",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "triangle"
-    },
-    {
       "type": "rectangle",
       "id": "m1_wsum",
       "x": 273,
@@ -923,52 +775,6 @@
       "roundness": {
         "type": 3
       }
-    },
-    {
-      "type": "arrow",
-      "id": "m1_ar6",
-      "x": 455,
-      "y": 878,
-      "width": 70,
-      "height": 0,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 101057,
-      "version": 1,
-      "versionNonce": 101058,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          70,
-          0
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m1_wsum",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m1_y",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "circle"
     },
     {
       "type": "ellipse",
@@ -1045,7 +851,7 @@
       "text": "权重 w_i 由 Router 给出；多个专家输出按权重累加（owner reduction）\n是后续 BF16 累加差异的来源",
       "originalText": "权重 w_i 由 Router 给出；多个专家输出按权重累加（owner reduction）\n是后续 BF16 累加差异的来源",
       "fontSize": 14,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
@@ -1156,6 +962,328 @@
         1
       ],
       "status": "saved"
+    },
+    {
+      "type": "arrow",
+      "id": "m1_arrow1",
+      "x": 380,
+      "y": 184,
+      "width": 0,
+      "height": 26,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 101009,
+      "version": 1,
+      "versionNonce": 101010,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m1_dispatch",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m1_combine",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow",
+      "id": "m1_ar1",
+      "x": 230,
+      "y": 648,
+      "width": 50,
+      "height": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 101031,
+      "version": 1,
+      "versionNonce": 101032,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m1_x",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m1_router",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "id": "m1_ar2",
+      "x": 300,
+      "y": 676,
+      "width": 0,
+      "height": 56,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 101037,
+      "version": 1,
+      "versionNonce": 101038,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -120,
+          56
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m1_router",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m1_exa",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "circle"
+    },
+    {
+      "type": "arrow",
+      "id": "m1_ar3",
+      "x": 440,
+      "y": 676,
+      "width": 0,
+      "height": 56,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 101039,
+      "version": 1,
+      "versionNonce": 101040,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          90,
+          56
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m1_router",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m1_exb",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "diamond"
+    },
+    {
+      "type": "arrow",
+      "id": "m1_ar4",
+      "x": 160,
+      "y": 788,
+      "width": 0,
+      "height": 62,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 101049,
+      "version": 1,
+      "versionNonce": 101050,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          195,
+          62
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m1_exa",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m1_wsum",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow",
+      "id": "m1_ar5",
+      "x": 520,
+      "y": 788,
+      "width": 0,
+      "height": 62,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 101051,
+      "version": 1,
+      "versionNonce": 101052,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -165,
+          62
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m1_exb",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m1_wsum",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "id": "m1_ar6",
+      "x": 455,
+      "y": 878,
+      "width": 70,
+      "height": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 101057,
+      "version": 1,
+      "versionNonce": 101058,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          0
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m1_wsum",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m1_y",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "circle"
     }
   ],
   "appState": {

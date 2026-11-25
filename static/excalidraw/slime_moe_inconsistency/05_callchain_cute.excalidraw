@@ -136,52 +136,6 @@
       "lineHeight": 1.25
     },
     {
-      "type": "arrow",
-      "id": "m5_a1",
-      "x": 380,
-      "y": 180,
-      "width": 0,
-      "height": 26,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 105009,
-      "version": 1,
-      "versionNonce": 105010,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          26
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m5_prep",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m5_fill",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
       "type": "rectangle",
       "id": "m5_fill",
       "x": 88,
@@ -291,7 +245,7 @@
       "text": "all_routing_replays 是全局注册表（每个 MoE layer 一条）；实例创建发生在 Megatron patch 中",
       "originalText": "all_routing_replays 是全局注册表（每个 MoE layer 一条）；实例创建发生在 Megatron patch 中",
       "fontSize": 12,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -636,16 +590,16 @@
     {
       "type": "text",
       "id": "m5_er1c2_t",
-      "x": 314,
-      "y": 453,
+      "x": 318,
+      "y": 444,
       "width": 142,
-      "height": 22,
-      "text": "actor_group.py:98\nray 启动时注入",
+      "height": 14,
+      "text": "actor_group.py:98",
       "originalText": "actor_group.py:98\nray 启动时注入",
       "fontSize": 11,
       "fontFamily": 3,
       "textAlign": "left",
-      "verticalAlign": "middle",
+      "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -663,6 +617,38 @@
       "link": null,
       "locked": false,
       "containerId": "m5_er1c2",
+      "lineHeight": 1.25
+    },
+    {
+      "type": "text",
+      "id": "m5_er1c2_t_b",
+      "x": 318,
+      "y": 462,
+      "width": 142,
+      "height": 14,
+      "text": "ray 启动时注入",
+      "originalText": "actor_group.py:98\nray 启动时注入",
+      "fontSize": 11,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105039,
+      "version": 1,
+      "versionNonce": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "containerId": null,
       "lineHeight": 1.25
     },
     {
@@ -707,7 +693,7 @@
       "text": "进程级总开关，=1 才进状态机\ncritic 进程不设",
       "originalText": "进程级总开关，=1 才进状态机\ncritic 进程不设",
       "fontSize": 11,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -828,16 +814,16 @@
     {
       "type": "text",
       "id": "m5_er2c2_t",
-      "x": 314,
-      "y": 505,
+      "x": 318,
+      "y": 500,
       "width": 142,
-      "height": 34,
-      "text": "slime actor.py\n训练各阶段切换",
+      "height": 14,
+      "text": "slime actor.py",
       "originalText": "slime actor.py\n训练各阶段切换",
       "fontSize": 11,
       "fontFamily": 3,
       "textAlign": "left",
-      "verticalAlign": "middle",
+      "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -855,6 +841,38 @@
       "link": null,
       "locked": false,
       "containerId": "m5_er2c2",
+      "lineHeight": 1.25
+    },
+    {
+      "type": "text",
+      "id": "m5_er2c2_t_b",
+      "x": 318,
+      "y": 518,
+      "width": 142,
+      "height": 14,
+      "text": "训练各阶段切换",
+      "originalText": "slime actor.py\n训练各阶段切换",
+      "fontSize": 11,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105051,
+      "version": 1,
+      "versionNonce": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "containerId": null,
       "lineHeight": 1.25
     },
     {
@@ -899,7 +917,7 @@
       "text": "阶段级：每次 forward 前切换\nrecord / replay_forward /\nreplay_backward / fallthrough",
       "originalText": "阶段级：每次 forward 前切换\nrecord / replay_forward /\nreplay_backward / fallthrough",
       "fontSize": 9,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -1091,7 +1109,7 @@
       "text": "决定本次 router forward\n走哪个分支",
       "originalText": "决定本次 router forward\n走哪个分支",
       "fontSize": 11,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -1191,7 +1209,7 @@
       "text": "A  SGLang engine 启动：slime 设 server arg enable_return_routed_experts=True",
       "originalText": "A  SGLang engine 启动：slime 设 server arg enable_return_routed_experts=True",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -1212,52 +1230,6 @@
       "locked": false,
       "containerId": "m5_f1",
       "lineHeight": 1.25
-    },
-    {
-      "type": "arrow",
-      "id": "m5_af1",
-      "x": 380,
-      "y": 714,
-      "width": 0,
-      "height": 22,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 105075,
-      "version": 1,
-      "versionNonce": 105076,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          22
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m5_f1",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m5_f2",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "triangle"
     },
     {
       "type": "rectangle",
@@ -1309,7 +1281,7 @@
       "text": "B  SGLang 内部建好 experts_capturer（上游已有）",
       "originalText": "B  SGLang 内部建好 experts_capturer（上游已有）",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -1330,52 +1302,6 @@
       "locked": false,
       "containerId": "m5_f2",
       "lineHeight": 1.25
-    },
-    {
-      "type": "arrow",
-      "id": "m5_af2",
-      "x": 380,
-      "y": 784,
-      "width": 0,
-      "height": 22,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 105081,
-      "version": 1,
-      "versionNonce": 105082,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          22
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m5_f2",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m5_f3",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "circle"
     },
     {
       "type": "rectangle",
@@ -1427,7 +1353,7 @@
       "text": "C  slime 发 generate 请求：payload 带 return_routed_experts=True",
       "originalText": "C  slime 发 generate 请求：payload 带 return_routed_experts=True",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -1448,52 +1374,6 @@
       "locked": false,
       "containerId": "m5_f3",
       "lineHeight": 1.25
-    },
-    {
-      "type": "arrow",
-      "id": "m5_af3",
-      "x": 380,
-      "y": 854,
-      "width": 0,
-      "height": 22,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 105087,
-      "version": 1,
-      "versionNonce": 105088,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          22
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m5_f3",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m5_f4",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "diamond"
     },
     {
       "type": "rectangle",
@@ -1545,7 +1425,7 @@
       "text": "D  forward 每个 MoE layer：router 算 top-k，capturer 收集索引",
       "originalText": "D  forward 每个 MoE layer：router 算 top-k，capturer 收集索引",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -1566,52 +1446,6 @@
       "locked": false,
       "containerId": "m5_f4",
       "lineHeight": 1.25
-    },
-    {
-      "type": "arrow",
-      "id": "m5_af4",
-      "x": 380,
-      "y": 924,
-      "width": 0,
-      "height": 22,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 105093,
-      "version": 1,
-      "versionNonce": 105094,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          22
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m5_f4",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m5_f5",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
     },
     {
       "type": "rectangle",
@@ -1663,7 +1497,7 @@
       "text": "E  forward_end：experts_capturer.on_forward_end() 汇总 → output.routed_experts_output",
       "originalText": "E  forward_end：experts_capturer.on_forward_end() 汇总 → output.routed_experts_output",
       "fontSize": 12,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -1684,52 +1518,6 @@
       "locked": false,
       "containerId": "m5_f5",
       "lineHeight": 1.25
-    },
-    {
-      "type": "arrow",
-      "id": "m5_af5",
-      "x": 380,
-      "y": 994,
-      "width": 0,
-      "height": 22,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 105099,
-      "version": 1,
-      "versionNonce": 105100,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          22
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m5_f5",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m5_f6",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "triangle"
     },
     {
       "type": "rectangle",
@@ -1781,7 +1569,7 @@
       "text": "F  响应 meta_info 带 routed_experts（int32 数组）",
       "originalText": "F  响应 meta_info 带 routed_experts（int32 数组）",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -1802,52 +1590,6 @@
       "locked": false,
       "containerId": "m5_f6",
       "lineHeight": 1.25
-    },
-    {
-      "type": "arrow",
-      "id": "m5_af6",
-      "x": 380,
-      "y": 1064,
-      "width": 0,
-      "height": 22,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 105105,
-      "version": 1,
-      "versionNonce": 105106,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          22
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m5_f6",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m5_f7",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "circle"
     },
     {
       "type": "rectangle",
@@ -1899,7 +1641,7 @@
       "text": "G  slime Sample.from_meta_info 解析 → reshape 成 (tokens, num_layers, topk)",
       "originalText": "G  slime Sample.from_meta_info 解析 → reshape 成 (tokens, num_layers, topk)",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -1920,52 +1662,6 @@
       "locked": false,
       "containerId": "m5_f7",
       "lineHeight": 1.25
-    },
-    {
-      "type": "arrow",
-      "id": "m5_af7",
-      "x": 380,
-      "y": 1134,
-      "width": 0,
-      "height": 22,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 105111,
-      "version": 1,
-      "versionNonce": 105112,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          22
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m5_f7",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m5_f8",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "diamond"
     },
     {
       "type": "rectangle",
@@ -2017,7 +1713,7 @@
       "text": "H  rollout_data[rollout_routed_experts]",
       "originalText": "H  rollout_data[rollout_routed_experts]",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -2038,52 +1734,6 @@
       "locked": false,
       "containerId": "m5_f8",
       "lineHeight": 1.25
-    },
-    {
-      "type": "arrow",
-      "id": "m5_af8",
-      "x": 380,
-      "y": 1204,
-      "width": 0,
-      "height": 22,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 3,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "angle": 0,
-      "seed": 105117,
-      "version": 1,
-      "versionNonce": 105118,
-      "isDeleted": false,
-      "groupIds": [],
-      "boundElements": null,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          22
-        ]
-      ],
-      "startBinding": {
-        "elementId": "m5_f8",
-        "focus": 0,
-        "gap": 2
-      },
-      "endBinding": {
-        "elementId": "m5_f9",
-        "focus": 0,
-        "gap": 2
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
     },
     {
       "type": "rectangle",
@@ -2131,7 +1781,7 @@
       "text": "I  fill_routing_replay：灌进 Megatron 的 RoutingReplay",
       "originalText": "I  fill_routing_replay：灌进 Megatron 的 RoutingReplay",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -2195,7 +1845,7 @@
       "text": "capturer 纯读取，不改 forward 逻辑（router 算完 top-k 索引本就存在显存里）\n→ 上游加此能力很轻量，slime 复用几乎零成本",
       "originalText": "capturer 纯读取，不改 forward 逻辑（router 算完 top-k 索引本就存在显存里）\n→ 上游加此能力很轻量，slime 复用几乎零成本",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "middle",
       "strokeColor": "#1e1e1e",
@@ -2216,6 +1866,420 @@
       "locked": false,
       "containerId": "m5_fnote",
       "lineHeight": 1.25
+    },
+    {
+      "type": "arrow",
+      "id": "m5_a1",
+      "x": 380,
+      "y": 180,
+      "width": 0,
+      "height": 26,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105009,
+      "version": 1,
+      "versionNonce": 105010,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m5_prep",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m5_fill",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow",
+      "id": "m5_af1",
+      "x": 380,
+      "y": 714,
+      "width": 0,
+      "height": 22,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105075,
+      "version": 1,
+      "versionNonce": 105076,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m5_f1",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m5_f2",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "id": "m5_af2",
+      "x": 380,
+      "y": 784,
+      "width": 0,
+      "height": 22,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105081,
+      "version": 1,
+      "versionNonce": 105082,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m5_f2",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m5_f3",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "circle"
+    },
+    {
+      "type": "arrow",
+      "id": "m5_af3",
+      "x": 380,
+      "y": 854,
+      "width": 0,
+      "height": 22,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105087,
+      "version": 1,
+      "versionNonce": 105088,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m5_f3",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m5_f4",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "diamond"
+    },
+    {
+      "type": "arrow",
+      "id": "m5_af4",
+      "x": 380,
+      "y": 924,
+      "width": 0,
+      "height": 22,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105093,
+      "version": 1,
+      "versionNonce": 105094,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m5_f4",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m5_f5",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow",
+      "id": "m5_af5",
+      "x": 380,
+      "y": 994,
+      "width": 0,
+      "height": 22,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105099,
+      "version": 1,
+      "versionNonce": 105100,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m5_f5",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m5_f6",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "id": "m5_af6",
+      "x": 380,
+      "y": 1064,
+      "width": 0,
+      "height": 22,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105105,
+      "version": 1,
+      "versionNonce": 105106,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m5_f6",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m5_f7",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "circle"
+    },
+    {
+      "type": "arrow",
+      "id": "m5_af7",
+      "x": 380,
+      "y": 1134,
+      "width": 0,
+      "height": 22,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105111,
+      "version": 1,
+      "versionNonce": 105112,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m5_f7",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m5_f8",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "diamond"
+    },
+    {
+      "type": "arrow",
+      "id": "m5_af8",
+      "x": 380,
+      "y": 1204,
+      "width": 0,
+      "height": 22,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 3,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "angle": 0,
+      "seed": 105117,
+      "version": 1,
+      "versionNonce": 105118,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "startBinding": {
+        "elementId": "m5_f8",
+        "focus": 0,
+        "gap": 2
+      },
+      "endBinding": {
+        "elementId": "m5_f9",
+        "focus": 0,
+        "gap": 2
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
     }
   ],
   "appState": {
