@@ -1429,7 +1429,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "triangle"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
@@ -1475,7 +1475,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "circle"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
@@ -1521,7 +1521,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "diamond"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
@@ -1613,7 +1613,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "triangle"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
@@ -1659,7 +1659,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "circle"
+      "endArrowhead": "arrow"
     }
   ],
   "appState": {

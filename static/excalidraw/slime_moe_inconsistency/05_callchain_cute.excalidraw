@@ -45,7 +45,7 @@
       "text": "重放函数的调用（slime/backends/megatron_utils/actor.py）",
       "originalText": "重放函数的调用（slime/backends/megatron_utils/actor.py）",
       "fontSize": 20,
-      "fontFamily": 3,
+      "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
@@ -277,7 +277,7 @@
       "text": "环境变量控制（3 个都在 actor.py 源文件里设置）",
       "originalText": "环境变量控制（3 个都在 actor.py 源文件里设置）",
       "fontSize": 20,
-      "fontFamily": 3,
+      "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top",
       "strokeColor": "#1e1e1e",
@@ -1957,7 +1957,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "triangle"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
@@ -2003,7 +2003,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "circle"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
@@ -2049,7 +2049,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "diamond"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
@@ -2141,7 +2141,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "triangle"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
@@ -2187,7 +2187,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "circle"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
@@ -2233,7 +2233,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "diamond"
+      "endArrowhead": "arrow"
     },
     {
       "type": "arrow",
