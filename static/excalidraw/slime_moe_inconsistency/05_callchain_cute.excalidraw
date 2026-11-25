@@ -142,10 +142,10 @@
       "y": 180,
       "width": 0,
       "height": 26,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -1220,10 +1220,10 @@
       "y": 714,
       "width": 0,
       "height": 22,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -1257,7 +1257,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "triangle"
     },
     {
       "type": "rectangle",
@@ -1338,10 +1338,10 @@
       "y": 784,
       "width": 0,
       "height": 22,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -1375,7 +1375,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "circle"
     },
     {
       "type": "rectangle",
@@ -1456,10 +1456,10 @@
       "y": 854,
       "width": 0,
       "height": 22,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -1493,7 +1493,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "diamond"
     },
     {
       "type": "rectangle",
@@ -1574,10 +1574,10 @@
       "y": 924,
       "width": 0,
       "height": 22,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -1692,10 +1692,10 @@
       "y": 994,
       "width": 0,
       "height": 22,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -1729,7 +1729,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "triangle"
     },
     {
       "type": "rectangle",
@@ -1810,10 +1810,10 @@
       "y": 1064,
       "width": 0,
       "height": 22,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -1847,7 +1847,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "circle"
     },
     {
       "type": "rectangle",
@@ -1928,10 +1928,10 @@
       "y": 1134,
       "width": 0,
       "height": 22,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -1965,7 +1965,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "diamond"
     },
     {
       "type": "rectangle",
@@ -2046,10 +2046,10 @@
       "y": 1204,
       "width": 0,
       "height": 22,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,

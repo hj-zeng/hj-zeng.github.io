@@ -142,10 +142,10 @@
       "y": 184,
       "width": 0,
       "height": 26,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -513,10 +513,10 @@
       "y": 648,
       "width": 50,
       "height": 0,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -550,7 +550,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "triangle"
     },
     {
       "type": "rectangle",
@@ -635,10 +635,10 @@
       "y": 676,
       "width": 0,
       "height": 56,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -672,7 +672,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "circle"
     },
     {
       "type": "arrow",
@@ -681,10 +681,10 @@
       "y": 676,
       "width": 0,
       "height": 56,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -718,7 +718,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "diamond"
     },
     {
       "type": "rectangle",
@@ -799,10 +799,10 @@
       "y": 788,
       "width": 0,
       "height": 62,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -845,10 +845,10 @@
       "y": 788,
       "width": 0,
       "height": 62,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -882,7 +882,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "triangle"
     },
     {
       "type": "rectangle",
@@ -931,10 +931,10 @@
       "y": 878,
       "width": 70,
       "height": 0,
-      "strokeColor": "#495057",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "strokeStyle": "solid",
       "roughness": 1,
       "opacity": 100,
@@ -968,7 +968,7 @@
         "gap": 2
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "circle"
     },
     {
       "type": "ellipse",
