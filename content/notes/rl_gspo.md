@@ -101,9 +101,10 @@ $$\widehat{A}_i=\frac{r(x,y_i)-\mathrm{mean}\left(\{r(x,y_i)\}_{i=1}^G\right)}{\
 
 <div style="text-align:center">
 
-$$s_i(\theta)=\left(\frac{\pi_\theta(y_i|x)}{\pi_{\theta_\text{old}}(y_i|x)}\right)^{\frac{1}{|y_i|}}
-=
-\exp\left(\frac{1}{|y_i|}\sum_{t=1}^{|y_i|}\log\frac{\pi_\theta(y_{i,t}|x,y_{i,\lt t})}{\pi_{\theta_\text{old}}(y_{i,t}|x,y_{i,\lt t})}\right). \qquad (6)$$
+$$\begin{aligned}
+s_i(\theta)&=\left(\frac{\pi_\theta(y_i|x)}{\pi_{\theta_\text{old}}(y_i|x)}\right)^{\frac{1}{|y_i|}}\\
+&=\exp\left(\frac{1}{|y_i|}\sum_{t=1}^{|y_i|}\log\frac{\pi_\theta(y_{i,t}|x,y_{i,\lt t})}{\pi_{\theta_\text{old}}(y_{i,t}|x,y_{i,\lt t})}\right). \qquad (6)
+\end{aligned}$$
 
 </div>
 
