@@ -344,7 +344,7 @@ slime 里出现 IS 的地方有两类，不要混淆：
 1. **训练内的 PPO ratio**：当前策略 $\pi_\theta$ 相对训练开始时旧策略 $\pi_{old}$ 的比值，用于 PPO clip。GRPO / GSPO / PPO 在 ratio 层面的差异全部在这里。
 2. **推理-训练失配修正（TIS / ICE）**：训练侧 log-prob 相对 **rollout engine（sglang）** log-prob 的比值，用于校正 fp8 / 推理引擎数值差异。实现在 `vanilla_tis_function`（`loss.py:884-905`）和 `icepop_function`（`loss.py:908-931`），**所有 estimator 下都是 token 级**，与本文的 GRPO/GSPO/PPO 差异正交。
 
-本文讨论是第一类
+具体差别参见：[slime 中 π_theta / π_old 的来源与两类重要性采样](../slime_is/)，本文讨论是第一类。
 
 ### 代码路径
 
