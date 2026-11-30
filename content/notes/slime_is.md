@@ -11,7 +11,7 @@ summary: "slime 中 π_theta 与 π_old 的来源与两类重要性采样：PPO/
 
 本文说明 slime 的 PPO/GRPO 训练里，ratio 的分子 $\pi_\theta$ 与分母 $\pi_{old}$ 分别从哪里来，以及它和另一类重要性采样（TIS，训练与推理不一致修正）的区别。分析依据 slime 代码仓，涉及训练侧 Megatron 与推理侧 SGLang。
 
-## 1. 两类重要性采样
+## 两类重要性采样
 
 slime 里有两个独立的比值。
 
@@ -44,7 +44,7 @@ flowchart TB
     class RATIO yellow
 ```
 
-## 2. $\pi_\theta$ 的来源
+## $\pi_\theta$ 的来源
 
 $\pi_\theta$ 是**当前正在优化的策略在训练前向中的 log-prob**，来自 Megatron 训练前向产生的 logits，并通过可微的 log-softmax 得到。它不来自 SGLang，也不会提前落盘。
 
@@ -65,7 +65,7 @@ $$\pi_\theta(y_t|s_t) = \frac{\exp\left(z_{t,y_t}^{train}/\tau\right)}{\sum_{v\i
 
 公式里的 $\tau$ 就是 `rollout_temperature`；$\mathcal{K}_t$ 来自 rollout 时记录的 top-p token 集合，未开启 top-p 时取整个词表。$\pi_\theta$ 是按 rollout 采样配置重放后的分布，不是裸 softmax。
 
-## 3. $\pi_{old}$ 的来源
+## $\pi_{old}$ 的来源
 
 $\pi_{old}$ 在 loss 入口处按配置选择：默认取 `batch["log_probs"]`，开启 `--use-rollout-logprobs` 时取 `batch["rollout_log_probs"]`。这两份数据来自不同的引擎，对应四种实际路径。
 
@@ -79,7 +79,7 @@ $$\log \pi_E(y_t|s_t) = \frac{z_{E,t,y_t}}{\tau} - \log\sum_{v\in\mathcal{K}_t}\
 
 $\pi_{old}$ 的公式就是把 $E$ 和权重替换成下面对应的来源。
 
-### 3.1 默认路径：更新前用 Megatron 重算
+### 默认路径：更新前用 Megatron 重算
 
 rollout 结束后、训练开始前，`train_actor` 会调用 `compute_log_prob`，对整批数据做一次 forward-only，把结果写入 `rollout_data["log_probs"]`。这次前向使用当前 actor 的权重，也就是刚同步给 SGLang 的那份权重。
 
@@ -91,7 +91,7 @@ $$\log \pi_{old}(y_t|s_t) = \frac{z_{t,y_t}^{megatron}(\theta_{old})}{\tau} - \l
 
 其中 $\theta_{old}$ 是第一次 `optimizer.step()` 之前的 actor 权重，也就是本轮 rollout 使用的权重。它是更新前策略快照，不是 SGLang 实际采样时的分布。二者之间的数值差异由 TIS 单独修正。
 
-### 3.2 use-rollout-logprobs：直接使用 SGLang 的 log-prob
+### use-rollout-logprobs：直接使用 SGLang 的 log-prob
 
 SGLang 在 rollout 请求里开启 `return_logprob`，逐 token 返回采样时的 log-prob。这些值写入 `Sample.rollout_log_probs`，再随训练数据打包成 `rollout_log_probs`，按上下文并行切分后送到各训练 rank。
 
@@ -105,7 +105,7 @@ $$\log \pi_{old}(y_t|s_t) = \log \pi_{sglang}(y_t|s_t). \qquad (4)$$
 
 这条路径下 $\pi_{old}$ 是真实行为策略 $\pi_{sglang}$，PPO ratio 本身就开始承担训练/推理不一致的修正，不再需要额外的 TIS 来修正同一件事。
 
-### 3.3 keep-old-actor：使用上一轮 rollout 的权重快照
+### keep-old-actor：使用上一轮 rollout 的权重快照
 
 开启 `--keep-old-actor` 后，重算 log-prob 前会把模型切换到 `old_actor` 标签，使用上一轮 rollout 的权重，而不是当前 actor。权重按 `actor → rollout_actor → old_actor` 的队列维护。
 
@@ -119,7 +119,7 @@ $$\log \pi_{old}(y_t|s_t) = \log \pi_{\theta_{prev}}(y_t|s_t), \qquad (5)$$
 
 这条路径下的 $\pi_{old}$ 是真正的上一版策略，适合多轮 rollout、队列式 off-policy 训练。
 
-### 3.4 复用训练前向：$\pi_{old}=\pi_\theta$ 的 detach
+### 复用训练前向：$\pi_{old}=\pi_\theta$ 的 detach
 
 当一次 rollout 只包含一次 optimizer step，且没有 KL、TIS、GSPO、critic、keep-old-actor 等额外需求时，slime 会跳过单独的 old 前向，在 loss 里直接把当前 log-probs detach 成 $\pi_{old}$。
 
@@ -133,7 +133,7 @@ $$\log \pi_{old}(y_t|s_t) = \mathrm{sg}\left[\log \pi_\theta(y_t|s_t)\right], \q
 
 这时 ratio 恒等于 1，等价于单步 on-policy 更新。这个分支说明：同权重、同输入下，训练前向与 old 重算本来就应该给出相同结果。
 
-## 4. ratio 的计算
+## ratio 的计算
 
 除 GSPO 外，先计算逐 token 的 log-ratio，再取指数得到 ratio：
 
@@ -148,7 +148,7 @@ GSPO 先对整条 response 的 log-ratio 求平均，得到序列级 KL，再广
 
 CISPO 使用单独的实现，但 ratio 的构造仍来自同一组 $\pi_\theta$ 和 $\pi_{old}$。
 
-## 5. 训练/推理不一致修正（TIS）
+## 训练/推理不一致修正（TIS）
 
 TIS 只在 `--use-tis` 或 `--get-mismatch-metrics` 时计算。默认实现 `vanilla_tis_function` 计算：
 
@@ -164,7 +164,7 @@ $$w_t = \mathrm{clamp}\left(\exp(\log \pi_{megatron}(y_t|s_t) - \log \pi_{sglang
 
 TIS 中来自训练侧 Megatron 的 log-prob（分子）与 `--use-rollout-logprobs` 无关。这样两条 IS 各自负责一件事：PPO ratio 管策略更新幅度，TIS 管引擎差异。
 
-## 6. 为什么权重相同仍然需要 $\pi_{old}$
+## 为什么权重相同仍然需要 $\pi_{old}$
 
 单次 optimizer step 内，权重没有变化，训练前向和 old 重算确实应该得到相同的 log-prob。slime 也正是在这种情况下复用训练前向，避免重复计算。
 
@@ -174,7 +174,7 @@ TIS 中来自训练侧 Megatron 的 log-prob（分子）与 `--use-rollout-logpr
 
 另一点是显存。old 前向不需要梯度，只保存每个 token 一个浮点数；若想复用第一次训练前向的计算图，就要保留整条模型的激活，代价高得多。
 
-## 7. 时序图：一次 rollout 对应多次 train
+## 时序图：一次 rollout 对应多次 train
 
 下面的时序图展示默认多步训练的流程。`num_microbatches` 是一个列表，每个元素对应一次 optimizer step；旧策略 log-prob 只在循环开始前计算一次。
 
@@ -213,7 +213,7 @@ sequenceDiagram
 
 单步且可复用时，图中的 old 前向被省略，第一次 train step 的 ratio 为 1；多步时，后面的 step 使用同一份 $\pi_{old}$，ratio 开始偏离 1，clip 才开始起作用。
 
-## 8. 来源对照
+## 来源对照
 
 |配置|$\pi_{old}$ 来源|典型用途|
 |:---|:---|:---|
@@ -244,7 +244,7 @@ $$\pi_\theta = \pi_{train}(\theta),\qquad
 
 相关实现集中在 `loss.py`、`actor.py`、`model.py`、`ppo_utils.py`、`sglang_rollout.py` 和 `arguments.py`。
 
-## 9. 总结
+## 总结
 
 $\pi_\theta$ 来自训练前向 logits 的可微 log-softmax，永远代表当前参数。$\pi_{old}$ 是一个在 optimizer 更新前固定的策略快照，默认由 Megatron 重算，也可以通过 `--use-rollout-logprobs` 换成 SGLang 的真实采样概率，或通过 `--keep-old-actor` 换成上一轮权重。
 
