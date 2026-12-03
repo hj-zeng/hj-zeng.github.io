@@ -63,7 +63,7 @@ summary: "Tree-GRPO（基于树的组相对策略优化）论文总结：链式�
 
 1. **初始化。** 对每个 prompt $x_i$，先用策略模型 $\pi_\theta$ 生成 $M$ 条独立的**链式轨迹** $\mathcal{Y} = \{\mathcal{H}_i \sim \pi_\theta(\cdot\mid x_i)\}^M$，作为 $M$ 棵树 $\mathcal{T}$ 的初始状态。
 2. **采样。** 然后从每棵树 $\mathcal{T}_i$ 中随机采样 $N$ 个节点 $\mathcal{P}_i = \{p_{i,j} \in \mathcal{T}_i\}^N$（叶节点，智能体答案除外）用于扩展。
-3. **扩展。** 对每个被选中的节点 $p_{i,j}$，以**从根到该节点的完整上下文** $\mathcal{H}^{<t}_{i,j} = \{p^{\text{root}}_{i,j}, \dots, p^{\text{father}}_{i,j}, p_{i,j}\}$ 和**原始 prompt** $x_i$ 为输入，继续生成后续回复 $\mathcal{Y}_{\text{new}} = \{\mathcal{H}^{\ge t}_i \sim \pi_\theta(\cdot \mid x_i, \mathcal{H}^{<t}_i)\}^N$，再以 $\mathcal{T}_i \leftarrow \mathcal{T}_i \cup \mathcal{Y}_{\text{new}}$ 的方式作为新分支插入源树。
+3. **扩展。** 对每个被选中的节点 $p_{i,j}$，以**从根到该节点的完整上下文** $\mathcal{H}^{\lt t}_{i,j} = \{p^{\text{root}}_{i,j}, \dots, p^{\text{father}}_{i,j}, p_{i,j}\}$ 和**原始 prompt** $x_i$ 为输入，继续生成后续回复 $\mathcal{Y}_{\text{new}} = \{\mathcal{H}^{\ge t}_i \sim \pi_\theta(\cdot \mid x_i, \mathcal{H}^{\lt t}_i)\}^N$，再以 $\mathcal{T}_i \leftarrow \mathcal{T}_i \cup \mathcal{Y}_{\text{new}}$ 的方式作为新分支插入源树。
 
 重复步骤 2 与步骤 3 共 $L$ 轮，树搜索过程为单个 prompt 产生的 rollout 总数为 $M \times (L \times N + 1)$。
 
@@ -180,11 +180,11 @@ $$J_{\text{Tree-GRPO}}(\theta) = \mathbb{E}_{x\sim\mathcal{D},\;\mathcal{H}_{\te
 
 树内 GRPO 与步骤级 DPO 具有相同的梯度结构，差异只在于权重项。
 
-对每个中间树节点 $(x, \mathcal{H}_{<t})$，其后续轨迹按奖励可分为两类，记为 $\mathcal{H}^{\text{win}}_{\ge t}$ 与 $\mathcal{H}^{\text{loss}}_{\ge t}$，对应奖励 $\{1, 0\}$。轨迹概率定义为：
+对每个中间树节点 $(x, \mathcal{H}_{\lt t})$，其后续轨迹按奖励可分为两类，记为 $\mathcal{H}^{\text{win}}_{\ge t}$ 与 $\mathcal{H}^{\text{loss}}_{\ge t}$，对应奖励 $\{1, 0\}$。轨迹概率定义为：
 
 <div style="text-align:center">
 
-$$p_\theta(\mathcal{H}^{\text{win}}_{\ge t}) = 1 - p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}) = \prod_{\tau=t}^{T}\pi_\theta(\mathcal{H}^{\text{win}}_{\tau} \mid x, \mathcal{H}_{<\tau}) \qquad (6)$$
+$$p_\theta(\mathcal{H}^{\text{win}}_{\ge t}) = 1 - p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}) = \prod_{\tau=t}^{T}\pi_\theta(\mathcal{H}^{\text{win}}_{\tau} \mid x, \mathcal{H}_{\lt \tau}) \qquad (6)$$
 
 </div>
 
@@ -192,7 +192,7 @@ $$p_\theta(\mathcal{H}^{\text{win}}_{\ge t}) = 1 - p_\theta(\mathcal{H}^{\text{l
 
 <div style="text-align:center">
 
-$$\nabla_\theta J_{\text{step-DPO}}(\theta) = \mathbb{E}_{(x,\mathcal{H}_{<t},\mathcal{H}^{\text{win}}_{\ge t},\mathcal{H}^{\text{loss}}_{\ge t})\sim\mathcal{D}}\Big[\underbrace{\beta\, p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}\mid x,\mathcal{H}_{<t})}_{\text{权重}}\cdot\big(\nabla_\theta \log p_\theta(\mathcal{H}^{\text{win}}_{\ge t}\mid x,\mathcal{H}_{<t}) - \nabla_\theta \log p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}\mid x,\mathcal{H}_{<t})\big)\Big] \qquad (7)$$
+$$\nabla_\theta J_{\text{step-DPO}}(\theta) = \mathbb{E}_{(x,\mathcal{H}_{\lt t},\mathcal{H}^{\text{win}}_{\ge t},\mathcal{H}^{\text{loss}}_{\ge t})\sim\mathcal{D}}\Big[\underbrace{\beta\, p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}\mid x,\mathcal{H}_{\lt t})}_{\text{权重}}\cdot\big(\nabla_\theta \log p_\theta(\mathcal{H}^{\text{win}}_{\ge t}\mid x,\mathcal{H}_{\lt t}) - \nabla_\theta \log p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}\mid x,\mathcal{H}_{\lt t})\big)\Big] \qquad (7)$$
 
 </div>
 
@@ -200,7 +200,7 @@ $$\nabla_\theta J_{\text{step-DPO}}(\theta) = \mathbb{E}_{(x,\mathcal{H}_{<t},\m
 
 <div style="text-align:center">
 
-$$\nabla_\theta J_{\text{Intra-tree}}(\theta) = p_\theta(\mathcal{H}^{\text{win}}_{\ge t}) \cdot p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}) \cdot \Big[\nabla_\theta \log p_\theta(\mathcal{H}^{\text{win}}_{\ge t}\mid x, \mathcal{H}_{<t}) - \nabla_\theta \log p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}\mid x, \mathcal{H}_{<t})\Big] \qquad (8)$$
+$$\nabla_\theta J_{\text{Intra-tree}}(\theta) = p_\theta(\mathcal{H}^{\text{win}}_{\ge t}) \cdot p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}) \cdot \Big[\nabla_\theta \log p_\theta(\mathcal{H}^{\text{win}}_{\ge t}\mid x, \mathcal{H}_{\lt t}) - \nabla_\theta \log p_\theta(\mathcal{H}^{\text{loss}}_{\ge t}\mid x, \mathcal{H}_{\lt t})\Big] \qquad (8)$$
 
 </div>
 
