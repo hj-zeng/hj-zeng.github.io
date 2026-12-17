@@ -45,7 +45,13 @@
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
 {{- end }}
 
-{{- /* 自定义排序：pinned 优先，组内按 weight 降序；其余按 weight 降序 */}}
+{{- if or .IsHome (and .IsSection (eq .Section "notes")) }}
+{{- if and .IsHome site.Params.homeInfoParams }}
+{{- partial "home_info.html" . }}
+{{- end }}
+{{- partial "topic_grid.html" $pages }}
+{{- else }}
+{{- /* 标签等其余列表沿用原有排序与分页 */}}
 {{- $pinned := where $pages "Params.pinned" true }}
 {{- $rest := where $pages "Params.pinned" "!=" true }}
 {{- $pinned = sort $pinned "Params.weight" "desc" }}
@@ -54,19 +60,11 @@
 
 {{- $paginator := .Paginate $pages }}
 
-{{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
-{{- partial "home_info.html" . }}
-{{- end }}
-
 {{- $term := .Data.Term }}
-{{- range $index, $page := $paginator.Pages }}
+{{- range $paginator.Pages }}
 
 {{- $class := "post-entry" }}
-
-{{- $user_preferred := or site.Params.disableSpecial1stPost site.Params.homeInfoParams }}
-{{- if (and $.IsHome (eq $paginator.PageNumber 1) (eq $index 0) (not $user_preferred)) }}
-{{- $class = "first-entry" }}
-{{- else if $term }}
+{{- if $term }}
 {{- $class = "post-entry tag-entry" }}
 {{- end }}
 
@@ -124,6 +122,7 @@
 </footer>
 {{- end }}
 
+{{- end }}{{/* end topic grid */}}
 {{- end }}{{/* end profileMode */}}
 
 {{- end }}{{- /* end main */ -}}

@@ -1,0 +1,41 @@
+{{- /* 首个标签决定归属。按权重遍历，话题首次出现时即为该组最高权重。 */ -}}
+{{- $groups := newScratch }}
+{{- $topics := slice }}
+{{- range sort . "Weight" "desc" }}
+  {{- $topic := index (.Params.tags | default (slice "其他")) 0 }}
+  {{- if not ($groups.Get $topic) }}
+    {{- $topics = $topics | append $topic }}
+  {{- end }}
+  {{- $groups.Add $topic (slice .) }}
+{{- end }}
+
+{{- $limit := 4 }}
+<div class="topic-grid">
+  {{- range $topics }}
+    {{- $notes := sort ($groups.Get .) "Lastmod" "desc" }}
+    {{- $notes = union (where $notes "Params.pinned" true) (where $notes "Params.pinned" "!=" true) }}
+    <section class="topic-card">
+      <h2>{{ . }} <span>{{ len $notes }} 篇</span></h2>
+      {{- template "topic-links" (first $limit $notes) }}
+      {{- if gt (len $notes) $limit }}
+      <details>
+        <summary><span>展开其余 {{ sub (len $notes) $limit }} 篇</span><span>收起</span></summary>
+        {{- template "topic-links" (after $limit $notes) }}
+      </details>
+      {{- end }}
+    </section>
+  {{- end }}
+</div>
+
+{{- define "topic-links" }}
+<ul>
+  {{- range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">
+      <span>{{ if .Params.pinned }}<small>置顶</small>{{ end }}{{ .Title }}{{ if .Draft }}（草稿）{{ end }}</span>
+      <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+    </a>
+  </li>
+  {{- end }}
+</ul>
+{{- end }}
