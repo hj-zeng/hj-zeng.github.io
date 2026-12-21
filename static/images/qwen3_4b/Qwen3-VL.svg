@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="778" viewBox="0 0 1000 778">
+<rect x="0" y="0" width="1000" height="778" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="32" y="44" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="31" fill="#132d47">Qwen3-VL   /   8B-Instruct</text>
+<text x="33" y="81" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="400" font-size="20" fill="#49617b">视觉主分支提供输入嵌入，DeepStack 将中间视觉特征注入语言模型的前三层。</text>
+<rect x="43.0" y="119" width="390" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="238" y="149" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">图像或视频 → Patch Embedding</text>
+<path d="M238 165 V204" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M232 202h12l-6 10Z" fill="#49617b"/>
+<rect x="43.0" y="212" width="390" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="238" y="242" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">视觉编码层  ×27   ·   宽度 1152</text>
+<path d="M238 258 V297" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M232 295h12l-6 10Z" fill="#49617b"/>
+<rect x="43.0" y="305" width="390" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="238" y="335" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">Merger  →  4096 维视觉向量</text>
+<rect x="552.0" y="119" width="400" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="752" y="149" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">文本 → 词嵌入  ·  4096 维</text>
+<path d="M752 165 V388" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M746 386h12l-6 10Z" fill="#49617b"/>
+<path d="M238 351 V388" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M232 386h12l-6 10Z" fill="#49617b"/>
+<rect x="43.5" y="396" width="913" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="426" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">将视觉向量填入序列中的视觉占位位置</text>
+<path d="M752 442 V484" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M746 482h12l-6 10Z" fill="#49617b"/>
+<rect x="548.0" y="492" width="408" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="752" y="522" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">语言解码层 0–2   ×3</text>
+<path d="M752 538 V581" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M746 579h12l-6 10Z" fill="#49617b"/>
+<rect x="548.0" y="589" width="408" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="752" y="619" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">语言解码层 3–35   ×33</text>
+<path d="M752 635 V678" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M746 676h12l-6 10Z" fill="#49617b"/>
+<rect x="548.0" y="686" width="408" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="752" y="716" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">RMSNorm → lm_head → logits</text>
+<path d="M43 235 H21 V515 H42" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="43.0" y="492" width="432" height="46" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="259" y="522" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">视觉层索引 8、16、24</text>
+<path d="M259 538 V581" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M253 579h12l-6 10Z" fill="#ad550d"/>
+<rect x="43.0" y="589" width="432" height="46" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="259" y="619" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">分别合并并投影到 4096 维</text>
+<path d="M475 612 H510 V515" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M510 515 H540" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M538 509v12l10 -6Z" fill="#ad550d"/>
+<text x="259" y="688" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#ad550d">三路特征分别加到对应层输出的</text>
+<text x="259" y="718" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#ad550d">视觉 token 位置</text>
+</svg>

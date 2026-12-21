@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="825" viewBox="0 0 1000 825">
+<rect x="0" y="0" width="1000" height="825" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="32" y="44" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="31" fill="#132d47">Qwen3 MoE   /   30B-A3B 与 235B-A22B</text>
+<text x="33" y="81" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="400" font-size="20" fill="#49617b">每层独立路由。不同 token 可以选择不同的专家组合。</text>
+<rect x="290.0" y="107" width="420" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="137" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">词嵌入</text>
+<path d="M500 153 V172" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 170h12l-6 10Z" fill="#49617b"/>
+<rect x="44" y="180" width="912" height="535" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="500.0" y="214" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">解码层  ×48（30B）或 ×94（235B）</text>
+<rect x="179.0" y="235" width="642" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="265" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">RMSNorm → GQA → 残差相加</text>
+<path d="M500 281 V299" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 297h12l-6 10Z" fill="#49617b"/>
+<rect x="179.0" y="307" width="642" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="337" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">RMSNorm → 路由器从 128 个专家中选出 8 个</text>
+<path d="M500 353 V379 M192 379 H808" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M192 379 V398" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M186 396h12l-6 10Z" fill="#49617b"/>
+<rect x="62.0" y="406" width="260" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="192" y="436" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">选中专家 1</text>
+<text x="192" y="486" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#007362">SwiGLU</text>
+<path d="M192 501 V524" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M500 379 V398" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 396h12l-6 10Z" fill="#49617b"/>
+<rect x="370.0" y="406" width="260" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="436" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">选中专家 2 至 7</text>
+<text x="500" y="486" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#007362">SwiGLU</text>
+<path d="M500 501 V524" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M808 379 V398" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M802 396h12l-6 10Z" fill="#49617b"/>
+<rect x="678.0" y="406" width="260" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="808" y="436" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">选中专家 8</text>
+<text x="808" y="486" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#007362">SwiGLU</text>
+<path d="M808 501 V524" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M192 524 H808" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M500 524 V540" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 538h12l-6 10Z" fill="#49617b"/>
+<rect x="192.0" y="548" width="616" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="578" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">按路由权重对 8 个专家的输出求和</text>
+<path d="M500 594 V612" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 610h12l-6 10Z" fill="#49617b"/>
+<rect x="192.0" y="620" width="616" height="46" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="650" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">与进入前馈网络前的残差相加</text>
+<path d="M500 715 V741" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 739h12l-6 10Z" fill="#49617b"/>
+<rect x="265.0" y="749" width="470" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="779" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">RMSNorm → lm_head → logits</text>
+</svg>

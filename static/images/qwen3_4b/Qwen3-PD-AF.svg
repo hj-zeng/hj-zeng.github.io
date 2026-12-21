@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="635" viewBox="0 0 1000 635">
+<rect x="0" y="0" width="1000" height="635" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="32" y="44" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="31" fill="#132d47">PD 分离与 AF 分离</text>
+<text x="33" y="81" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="400" font-size="20" fill="#49617b">以 Qwen3-4B 为例。上半部分按推理阶段拆分，下半部分按层内模块拆分。</text>
+<rect x="28" y="115" width="404" height="194" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="230.0" y="149" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">Prefill  ·  整段提示词</text>
+<text x="230" y="193" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#49617b">[1, 1024, 2560]</text>
+<rect x="50.0" y="230" width="360" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="230" y="260" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">（01 注意力 → 02 FFN）×36</text>
+<rect x="568" y="115" width="404" height="194" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="770.0" y="149" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">Decode  ·  每步一个新 token</text>
+<text x="770" y="193" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#49617b">[1, 1, 2560]</text>
+<rect x="590.0" y="230" width="360" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="770" y="260" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">（01 注意力 → 02 FFN）×36</text>
+<path d="M432 229 H560" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M558 223v12l10 -6Z" fill="#ad550d"/>
+<text x="500" y="209" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#ad550d">KV Cache</text>
+<text x="500" y="364" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="23" fill="#132d47">AF 分离  ·  每个解码层都要交换中间结果</text>
+<rect x="36.5" y="419" width="379" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="226" y="449" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">01   Attention 节点</text>
+<rect x="584.5" y="419" width="379" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="774" y="449" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">02   FFN 节点</text>
+<path d="M416 442 H576" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 436v12l10 -6Z" fill="#49617b"/>
+<text x="500" y="421" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#49617b">激活值</text>
+<path d="M774 465 V535 H226 V478" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M220 479h12l-6 -12Z" fill="#49617b"/>
+<text x="500" y="578" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#49617b">FFN 输出传回注意力节点，继续下一层</text>
+</svg>

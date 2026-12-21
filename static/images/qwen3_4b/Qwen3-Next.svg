@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="706" viewBox="0 0 1000 706">
+<rect x="0" y="0" width="1000" height="706" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="32" y="44" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="31" fill="#132d47">Qwen3-Next   /   80B-A3B</text>
+<text x="33" y="81" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="400" font-size="20" fill="#49617b">每组 4 层，共 12 组。右侧展开每个解码层中的 MoE。</text>
+<rect x="32" y="116" width="442" height="550" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="253.0" y="150" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">混合解码层组  ×12</text>
+<rect x="55.5" y="181" width="395" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="253" y="211" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">词嵌入或上一组输出</text>
+<path d="M253 227 V269" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M247 267h12l-6 10Z" fill="#49617b"/>
+<rect x="55.5" y="277" width="395" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="253" y="307" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">Gated DeltaNet  →  MoE    ×3</text>
+<path d="M253 323 V365" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M247 363h12l-6 10Z" fill="#49617b"/>
+<rect x="55.5" y="373" width="395" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="253" y="403" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">Gated Attention  →  MoE    ×1</text>
+<path d="M253 419 V461" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M247 459h12l-6 10Z" fill="#49617b"/>
+<rect x="55.5" y="469" width="395" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="253" y="499" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">本组输出</text>
+<text x="253" y="580" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">36 层递归状态更新</text>
+<text x="253" y="621" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">12 层全注意力</text>
+<rect x="496" y="116" width="472" height="550" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="732.0" y="150" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">每层的 MoE</text>
+<rect x="575.0" y="181" width="314" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="732" y="211" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">归一化后的输入</text>
+<path d="M732 227 V255 M615 255 H849" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M615 255 V284" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M609 282h12l-6 10Z" fill="#49617b"/>
+<rect x="514.0" y="292" width="202" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="615" y="322" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">路由专家</text>
+<text x="615" y="378" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">512 选 10</text>
+<path d="M615 395 V447" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M609 445h12l-6 10Z" fill="#49617b"/>
+<path d="M849 255 V284" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M843 282h12l-6 10Z" fill="#49617b"/>
+<rect x="748.0" y="292" width="202" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="849" y="322" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">共享专家</text>
+<text x="849" y="378" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">固定 1 个</text>
+<path d="M849 395 V447" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M843 445h12l-6 10Z" fill="#49617b"/>
+<rect x="523.0" y="455" width="418" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="732" y="485" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">路由加权和 + 门控后的共享专家输出</text>
+<path d="M732 501 V558" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M726 556h12l-6 10Z" fill="#49617b"/>
+<rect x="560.0" y="566" width="344" height="46" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="732" y="596" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">残差相加</text>
+</svg>

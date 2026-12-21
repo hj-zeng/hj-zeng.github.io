@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="668" viewBox="0 0 1000 668">
+<rect x="0" y="0" width="1000" height="668" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="32" y="44" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="31" fill="#132d47">Qwen3 Dense   /   4B 与 8B</text>
+<text x="33" y="81" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="400" font-size="20" fill="#49617b">两者均有 36 层。蓝色表示注意力投影，绿色表示前馈网络，数值为每个 token 的特征维度。</text>
+<rect x="51.0" y="111" width="414" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="258" y="141" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">4B    词嵌入 → 2560</text>
+<rect x="36" y="187" width="444" height="349" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="258.0" y="221" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">解码层  ×36</text>
+<path d="M258 157 V179" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M252 177h12l-6 10Z" fill="#49617b"/>
+<rect x="57.0" y="242" width="402" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="258" y="272" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">Q   2560 → 4096     K/V 各  2560 → 1024</text>
+<path d="M258 288 V306" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M252 304h12l-6 10Z" fill="#49617b"/>
+<rect x="57.0" y="314" width="402" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="258" y="344" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">GQA  →  o_proj   4096 → 2560</text>
+<path d="M258 360 V378" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M252 376h12l-6 10Z" fill="#49617b"/>
+<rect x="57.0" y="386" width="402" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="258" y="416" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">gate 与 up 各  2560 → 9728</text>
+<path d="M258 432 V450" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M252 448h12l-6 10Z" fill="#49617b"/>
+<rect x="57.0" y="458" width="402" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="258" y="488" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">SiLU 门控  →  down   9728 → 2560</text>
+<path d="M258 536 V557" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M252 555h12l-6 10Z" fill="#49617b"/>
+<rect x="46.0" y="565" width="424" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="258" y="595" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">RMSNorm  →  lm_head</text>
+<text x="258" y="646" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#49617b">与词嵌入共享权重</text>
+<rect x="535.0" y="111" width="414" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="742" y="141" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">8B    词嵌入 → 4096</text>
+<rect x="520" y="187" width="444" height="349" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="742.0" y="221" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">解码层  ×36</text>
+<path d="M742 157 V179" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M736 177h12l-6 10Z" fill="#49617b"/>
+<rect x="541.0" y="242" width="402" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="742" y="272" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">Q   4096 → 4096     K/V 各  4096 → 1024</text>
+<path d="M742 288 V306" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M736 304h12l-6 10Z" fill="#49617b"/>
+<rect x="541.0" y="314" width="402" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="742" y="344" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">GQA  →  o_proj   4096 → 4096</text>
+<path d="M742 360 V378" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M736 376h12l-6 10Z" fill="#49617b"/>
+<rect x="541.0" y="386" width="402" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="742" y="416" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">gate 与 up 各  4096 → 12288</text>
+<path d="M742 432 V450" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M736 448h12l-6 10Z" fill="#49617b"/>
+<rect x="541.0" y="458" width="402" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="742" y="488" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">SiLU 门控  →  down   12288 → 4096</text>
+<path d="M742 536 V557" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M736 555h12l-6 10Z" fill="#49617b"/>
+<rect x="530.0" y="565" width="424" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="742" y="595" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">RMSNorm  →  lm_head</text>
+<text x="742" y="646" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#49617b">使用独立权重</text>
+</svg>
