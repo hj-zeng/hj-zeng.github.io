@@ -1,5 +1,6 @@
 ---
 title: "Qwen3 模型结构"
+aliases: ["/notes/qwen3_4b/"]
 date: 2026-12-21
 draft: false
 weight: 7450

@@ -806,7 +806,7 @@ self.confidence_head_recorder.observe(proposal=proposal, verification=verificati
 
 它们在代码里是分别构建的（modeling.py:252 建 markov_head，modeling.py:262-267 建 confidence_head）。
 
-**唯一的联系**：置信头可以选择性地**复用**马尔可夫头的 token embedding 作为输入特征。看 `confidence_head_with_markov` 分支（[modeling.py:299-306](https://webview-17cv2b0ke0m5askjtrgmemu4sai1bfpne5bc6a0hr1i5rbruus00.icoding.baidu-int.com/icoding/webview/comate/stable/1.108.2/deepspec/modeling/dspark/qwen3/modeling.py#L299-L306)）：
+**唯一的联系**：置信头可以选择性地**复用**马尔可夫头的 token embedding 作为输入特征。看 `confidence_head_with_markov` 分支（`deepspec/modeling/dspark/qwen3/modeling.py#L299-L306`）：
 
 ```python
 if self.confidence_head_with_markov:
@@ -827,7 +827,7 @@ return self.confidence_head(hidden_states)   # 不借用时只用 hidden state
 def apply_step_logits(self, logits, *, token_ids, hidden_states):
     return logits + self.compute_step_bias(token_ids, hidden_states)
 ```
-其中偏置（VanillaMarkov，[L26-32](https://webview-17cv2b0ke0m5askjtrgmemu4sai1bfpne5bc6a0hr1i5rbruus00.icoding.baidu-int.com/icoding/webview/comate/stable/1.108.2/deepspec/modeling/dspark/markov_head.py#L26-L32)）：
+其中偏置（VanillaMarkov，`deepspec/modeling/dspark/markov_head.py#L26-L32`）：
 
 ```python
 def compute_step_bias(self, token_ids, hidden_states):
@@ -863,12 +863,12 @@ for step_idx in range(proposal_len):
 |类型|修正方式|状态|
 |:---|:---|:---|
 |`VanillaMarkov`|`W2·W1[prev_token]`，纯 bigram|无记忆|
-|`GatedMarkovHead` ([L93-122](https://webview-17cv2b0ke0m5askjtrgmemu4sai1bfpne5bc6a0hr1i5rbruus00.icoding.baidu-int.com/icoding/webview/comate/stable/1.108.2/deepspec/modeling/dspark/markov_head.py#L93-L122))|用 hidden 算 gate 门控 embedding 再投影|无记忆|
-|`RNNHead` ([L125-284](https://webview-17cv2b0ke0m5askjtrgmemu4sai1bfpne5bc6a0hr1i5rbruus00.icoding.baidu-int.com/icoding/webview/comate/stable/1.108.2/deepspec/modeling/dspark/markov_head.py#L125-L284))|GRU 式递归状态，能看到整个前缀 `x_{<k}`|有跨位置递归状态|
+|`GatedMarkovHead` (`deepspec/modeling/dspark/markov_head.py#L93-L122`)|用 hidden 算 gate 门控 embedding 再投影|无记忆|
+|`RNNHead` (`deepspec/modeling/dspark/markov_head.py#L125-L284`)|GRU 式递归状态，能看到整个前缀 `x_{<k}`|有跨位置递归状态|
 
 ### 训练时的修正
 
-在前向里（[modeling.py:488-489](https://webview-17cv2b0ke0m5askjtrgmemu4sai1bfpne5bc6a0hr1i5rbruus00.icoding.baidu-int.com/icoding/webview/comate/stable/1.108.2/deepspec/modeling/dspark/qwen3/modeling.py#L488-L489)）用 `apply_block_logits` 做 teacher-forced 的整块修正（用真实的前一 token，可并行/展开计算），与推理的自回归采样对应。
+在前向里（`deepspec/modeling/dspark/qwen3/modeling.py#L488-L489`）用 `apply_block_logits` 做 teacher-forced 的整块修正（用真实的前一 token，可并行/展开计算），与推理的自回归采样对应。
 
 DSpark 损失 = `α_ce·CE + α_l1·L1 + α_conf·Confidence`：CE 让草稿 token 逼近目标真值，L1 拉近草稿与目标的完整分布（直接优化接受率），Confidence 用 BCE 让置信头去预测「1−TV」形式的接受率。所有项都按 `eval_mask`（可加位置衰减）加权，并采用**本地分子 / 全局分母 × world_size** 的分布式归一化，保证多卡梯度严格等价于单卡全量训练。
 

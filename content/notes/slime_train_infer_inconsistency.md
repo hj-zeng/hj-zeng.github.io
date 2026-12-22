@@ -97,7 +97,7 @@ $$\mathbb{E}_{a \sim \pi_{\text{sampler}}(\theta_{\mathrm{old}})}\left[\underbra
 
 ## MIS
 
-MIS 是 slime 在 [examples/train_infer_mismatch_helper/mis.py](https://webview-17cv2b0ke0m5askjtrgmemu4sai1bfpne5bc6a0hr1i5rbruus00.icoding.baidu-int.com/icoding/webview/comate/stable/1.108.2/examples/train_infer_mismatch_helper/mis.py) 里提供的**更通用、更细粒度的重要性采样修正实现**，可以理解为 **TIS 的超集**。内置 `vanilla_tis_function` 只能做“token 级 + clamp 截断”这一种；MIS 把它扩展成一个完整的框架，通过 `--custom-tis-function-path examples.train_infer_mismatch_helper.mis.compute_mis_weights_with_cp` 挂进来使用。
+MIS 是 slime 在 `examples/train_infer_mismatch_helper/mis.py` 里提供的**更通用、更细粒度的重要性采样修正实现**，可以理解为 **TIS 的超集**。内置 `vanilla_tis_function` 只能做“token 级 + clamp 截断”这一种；MIS 把它扩展成一个完整的框架，通过 `--custom-tis-function-path examples.train_infer_mismatch_helper.mis.compute_mis_weights_with_cp` 挂进来使用。
 
 MIS 相比内置 TIS 多出的能力（见目录 README）：
 

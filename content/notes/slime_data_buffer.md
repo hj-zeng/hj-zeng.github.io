@@ -29,7 +29,7 @@ summary: "slime data buffer 实现梳理：data_source 定义（RolloutDataSourc
 ![](/images/slime_databuffer/image2.png)
 
 > `@abc.abstractmethod` 类说明：
-> 子类必须实现全部 5 个才能实例化。这一点对 `--data-source-path` 这个插件入口很关键：用户传进来的类如果漏实现某个方法，在 `RolloutManager.__init__` 里 `data_source_cls(args)` 那一行（[rollout.py:384](https://webview-17cv2b0ke0m5askjtrgmemu4sai1bfpne5bc6a0hr1i5rbruus00.icoding.baidu-int.com/icoding/webview/comate/stable/1.108.2/slime/ray/rollout.py#L384)）就会立刻报错，而不是等到 rollout 中途调用 `add_samples` 才发现。
+> 子类必须实现全部 5 个才能实例化。这一点对 `--data-source-path` 这个插件入口很关键：用户传进来的类如果漏实现某个方法，在 `RolloutManager.__init__` 里 `data_source_cls(args)` 那一行（`slime/ray/rollout.py#L384`）就会立刻报错，而不是等到 rollout 中途调用 `add_samples` 才发现。
 > **与 `NotImplementedError` 写法的区别：**
 > **`NotImplementedError`** 不继承 `ABC`、只在方法里 `raise NotImplementedError` 也能表达“子类必须覆盖”，但检查时机推迟到了调用时刻。
 
