@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="2150" viewBox="0 0 1240 2150"><title>Qwen3.5-35B-A3B 单层 GDN 前向传播与缓存更新</title>
+<rect x="0" y="0" width="1240" height="2150" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="38" y="51" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="36" fill="#132d47">Qwen3.5-35B-A3B   /   GDN 前向传播</text>
+<text x="40" y="94" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="21" fill="#49617b">单层增量解码，T = 1。蓝色为 QKV，绿色为控制分支，橙色为跨时间步保留的状态。</text>
+<rect x="326.0" y="126" width="588" height="48" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="620" y="158" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">input_layernorm 后的输入   X   [B, 1, 2048]</text>
+<path d="M620 174 V202 M248 202 H1090" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M248 202 V220" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M242 218h12l-6 10Z" fill="#49617b"/>
+<rect x="43.0" y="228" width="410" height="83" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="248" y="258" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">in_proj_qkv</text>
+<text x="248" y="291" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">2048 → 8192</text>
+<path d="M605 202 V220" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M599 218h12l-6 10Z" fill="#49617b"/>
+<rect x="491.0" y="228" width="228" height="83" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="605" y="258" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">in_proj_a</text>
+<text x="605" y="291" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">2048 → 32</text>
+<path d="M850 202 V220" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M844 218h12l-6 10Z" fill="#49617b"/>
+<rect x="746.5" y="228" width="207" height="83" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="850" y="258" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">in_proj_b</text>
+<text x="850" y="291" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">2048 → 32</text>
+<path d="M1090 202 V220" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1084 218h12l-6 10Z" fill="#49617b"/>
+<rect x="985.5" y="228" width="209" height="83" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="1090" y="258" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">in_proj_z</text>
+<text x="1090" y="291" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">2048 → 4096</text>
+<rect x="29" y="354" width="667" height="401" fill="#f7f9fc" stroke="#c0cfe1" stroke-width="1.6" rx="18"/>
+<text x="53" y="395" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="24" fill="#1558ab">01   短卷积与窗口更新</text>
+<path d="M248 311 V342" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M248 342 V346 H415 V407" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M415 407 V417" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M409 415h12l-6 10Z" fill="#49617b"/>
+<rect x="175.0" y="425" width="480" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="415" y="455" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">转置  →  u(t)   [B, 8192, 1]</text>
+<path d="M415 471 V486" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M409 484h12l-6 10Z" fill="#49617b"/>
+<rect x="58.0" y="494" width="612" height="83" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="364" y="524" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">旧窗口丢弃最早一列，右端追加 u(t)</text>
+<text x="364" y="557" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">[u(t−3),  u(t−2),  u(t−1),  u(t)]</text>
+<path d="M364 577 V599" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M358 597h12l-6 10Z" fill="#49617b"/>
+<rect x="58.0" y="607" width="612" height="83" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="364" y="637" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">逐通道因果 Conv1d   ·   核宽 4   →   SiLU</text>
+<text x="364" y="670" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">[B, 8192, 1]   →   转置   →   [B, 1, 8192]</text>
+<text x="364" y="731" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#ad550d">新卷积状态 C(t)   [B, 8192, 4]   ·   缓存卷积前的 u</text>
+<path d="M605 311 V332 H768" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M768 332 V356" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M762 354h12l-6 10Z" fill="#007362"/>
+<rect x="715.5" y="364" width="225" height="83" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="828" y="394" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">a   [B, 1, 32]</text>
+<text x="828" y="427" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">决定衰减系数 α</text>
+<path d="M850 311 V340 H962" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M962 340 V451" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M956 449h12l-6 10Z" fill="#007362"/>
+<rect x="715.5" y="459" width="293" height="83" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="862" y="489" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">b   [B, 1, 32]</text>
+<text x="862" y="522" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">β = sigmoid(b)</text>
+<path d="M1090 311 V559" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1084 557h12l-6 10Z" fill="#007362"/>
+<rect x="734.0" y="567" width="464" height="83" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="966" y="597" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">z   [B, 1, 4096]</text>
+<text x="966" y="630" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">重排为 [B, 1, 32, 128]</text>
+<text x="943" y="700" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="19" fill="#007362">g = −exp(A_log) × softplus(a + dt_bias)</text>
+<text x="943" y="734" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="19" fill="#49617b">α = exp(g)，每头各有一个 α 和 β</text>
+<path d="M364 690 V705 H44 V779 H960" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M201 779 V798" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M195 796h12l-6 10Z" fill="#49617b"/>
+<rect x="32.0" y="806" width="338" height="83" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="201" y="836" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">Q   [B, 1, 2048]</text>
+<text x="201" y="869" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">[B, 1, 16, 128]</text>
+<path d="M574 779 V798" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M568 796h12l-6 10Z" fill="#49617b"/>
+<rect x="405.0" y="806" width="338" height="83" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="574" y="836" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">K   [B, 1, 2048]</text>
+<text x="574" y="869" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">[B, 1, 16, 128]</text>
+<path d="M960 779 V798" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M954 796h12l-6 10Z" fill="#49617b"/>
+<rect x="791.0" y="806" width="338" height="83" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="960" y="836" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">V   [B, 1, 4096]</text>
+<text x="960" y="869" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">[B, 1, 32, 128]</text>
+<path d="M201 889 V913" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M195 911h12l-6 10Z" fill="#49617b"/>
+<path d="M574 889 V913" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M568 911h12l-6 10Z" fill="#49617b"/>
+<rect x="31.5" y="921" width="711" height="83" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="387" y="951" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">按头做 L2 归一化，每个 Q/K 头对应两个相邻的 V 头</text>
+<text x="387" y="984" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">Q、K 逻辑形状均为 [B, 1, 32, 128]，Q 再除以 √128</text>
+<path d="M960 889 V913" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M954 911h12l-6 10Z" fill="#49617b"/>
+<rect x="791.0" y="921" width="338" height="83" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="960" y="951" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">V 保持 32 个头</text>
+<text x="960" y="984" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">每头独立更新状态</text>
+<path d="M387 1004 V1030 H960 V1004" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M590 1030 V1056" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M584 1054h12l-6 10Z" fill="#49617b"/>
+<rect x="29" y="1064" width="1120" height="641" fill="#f7f9fc" stroke="#c0cfe1" stroke-width="1.6" rx="18"/>
+<text x="53" y="1110" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="24" fill="#1558ab">02   递归更新   ×32 个值头</text>
+<text x="1118" y="1109" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="end" font-weight="400" font-size="19" fill="#49617b">以下为单个头的运算，省略批维度</text>
+<rect x="320.0" y="1141" width="518" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="579" y="1171" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">旧状态 S(t−1)   [128, 128]</text>
+<path d="M579 1187 V1212" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M573 1210h12l-6 10Z" fill="#49617b"/>
+<rect x="320.0" y="1220" width="518" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="579" y="1250" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">衰减    A = α × S(t−1)</text>
+<rect x="53.0" y="1220" width="222" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="164" y="1250" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">α = exp(g)</text>
+<path d="M275 1243 H312" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M310 1237v12l10 -6Z" fill="#007362"/>
+<path d="M579 1266 V1291" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M573 1289h12l-6 10Z" fill="#49617b"/>
+<rect x="320.0" y="1299" width="518" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="579" y="1329" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">误差    e = v − A k     [128]</text>
+<rect x="53.0" y="1299" width="222" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="164" y="1329" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">k、v 各 128 维</text>
+<path d="M275 1322 H312" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M310 1316v12l10 -6Z" fill="#49617b"/>
+<path d="M579 1345 V1370" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M573 1368h12l-6 10Z" fill="#49617b"/>
+<rect x="320.0" y="1378" width="518" height="83" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="579" y="1408" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">写回    S(t) = A + β × e kᵀ</text>
+<text x="579" y="1441" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">每头一个 128 × 128 矩阵</text>
+<rect x="53.0" y="1378" width="222" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="164" y="1408" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">β 与 k</text>
+<path d="M275 1401 H312" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M310 1395v12l10 -6Z" fill="#49617b"/>
+<path d="M838 1419 H869" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M867 1413v12l10 -6Z" fill="#ad550d"/>
+<rect x="877.0" y="1378" width="250" height="83" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="1002" y="1408" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">保留至下一步</text>
+<text x="1002" y="1441" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">[B, 32, 128, 128]</text>
+<path d="M579 1461 V1486" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M573 1484h12l-6 10Z" fill="#49617b"/>
+<rect x="320.0" y="1494" width="518" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="579" y="1524" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">读取    o = S(t) q     [128]</text>
+<rect x="53.0" y="1494" width="222" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="164" y="1524" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">q   128 维</text>
+<path d="M275 1517 H312" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M310 1511v12l10 -6Z" fill="#49617b"/>
+<path d="M579 1540 V1565" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M573 1563h12l-6 10Z" fill="#49617b"/>
+<rect x="254.0" y="1573" width="650" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="579" y="1603" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">32 个头的输出   [B, 1, 32, 128]</text>
+<text x="579" y="1665" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#49617b">状态按论文的“值 × 键”顺序书写，代码也可用转置布局实现。</text>
+<path d="M1154 650 H1187 V1783" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1187 1783 H949" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M951 1777v12l-10 -6Z" fill="#007362"/>
+<path d="M579 1619 V1640" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M579 1640 H98 V1720 H579" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M579 1720 V1734" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M573 1732h12l-6 10Z" fill="#49617b"/>
+<rect x="217.0" y="1742" width="724" height="83" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="579" y="1772" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">逐头 RMSNorm(o)  ×  SiLU(z)</text>
+<text x="579" y="1805" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#132d47">[B, 1, 32, 128]   →   合并各头   →   [B, 1, 4096]</text>
+<text x="1062" y="1764" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="19" fill="#007362">z 分支</text>
+<path d="M579 1825 V1853" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M573 1851h12l-6 10Z" fill="#49617b"/>
+<rect x="291.0" y="1861" width="576" height="46" fill="white" stroke="#b9cce0" stroke-width="1.6" rx="12"/>
+<text x="579" y="1891" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">out_proj    4096 → 2048</text>
+<path d="M579 1907 V1935" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M573 1933h12l-6 10Z" fill="#49617b"/>
+<rect x="259.0" y="1943" width="640" height="48" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="579" y="1975" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">GDN 输出   [B, 1, 2048]   →   残差相加</text>
+<rect x="34" y="2024" width="1172" height="99" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="58" y="2062" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="22" fill="#ad550d">下一步复用两种状态</text>
+<text x="58" y="2099" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="21" fill="#132d47">C(t) 保留最近的投影输入，S(t) 保留键值关联。图中采用四列卷积缓存，初始状态均为零。</text>
+</svg>

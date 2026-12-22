@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="586" viewBox="0 0 1000 586">
+<rect x="0" y="0" width="1000" height="586" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="32" y="44" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="31" fill="#132d47">Gated DeltaNet   /   两种互补的记忆更新机制</text>
+<text x="33" y="81" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="400" font-size="20" fill="#49617b">箭头表示机制来源。Qwen3.5 在同一个 GDN 层内完成衰减和修正。</text>
+<rect x="29.0" y="118" width="446" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="252" y="148" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">状态空间模型  →  Mamba</text>
+<path d="M252 164 V187" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M246 185h12l-6 10Z" fill="#49617b"/>
+<rect x="29.0" y="195" width="446" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="252" y="225" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">Mamba2</text>
+<path d="M252 241 V264" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M246 262h12l-6 10Z" fill="#49617b"/>
+<rect x="29.0" y="272" width="446" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="252" y="302" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">α 控制每个头保留多少历史信息</text>
+<path d="M252 318 V348 H500" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="525.0" y="118" width="446" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="748" y="148" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">线性注意力</text>
+<path d="M748 164 V187" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M742 185h12l-6 10Z" fill="#49617b"/>
+<rect x="525.0" y="195" width="446" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="748" y="225" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">DeltaNet</text>
+<path d="M748 241 V264" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M742 262h12l-6 10Z" fill="#49617b"/>
+<rect x="525.0" y="272" width="446" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="748" y="302" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">β 控制当前键的预测误差写入量</text>
+<path d="M748 318 V348 H500" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M500 348 V369" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 367h12l-6 10Z" fill="#49617b"/>
+<rect x="180.0" y="377" width="640" height="46" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="407" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">Gated DeltaNet   ·   先衰减，再按键修正</text>
+<path d="M500 423 V448" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 446h12l-6 10Z" fill="#49617b"/>
+<rect x="75.0" y="456" width="850" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="486" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">Qwen3.5-35B-A3B   ·   每组 3 层 GDN + 1 层门控全注意力，重复 10 组</text>
+<text x="500" y="548" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#49617b">GDN 以固定状态处理历史，全注意力保留按位置读取历史 K/V 的能力。</text>
+</svg>

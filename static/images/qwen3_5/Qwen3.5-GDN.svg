@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="801" viewBox="0 0 1000 801">
+<rect x="0" y="0" width="1000" height="801" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="32" y="44" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="31" fill="#132d47">Gated DeltaNet   /   一个时间步的状态更新</text>
+<text x="33" y="81" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="400" font-size="20" fill="#49617b">图中只画一个头。每步先衰减旧状态，再根据当前键的预测误差修正状态。</text>
+<rect x="54.0" y="120" width="558" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="333" y="150" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">上一时刻的递归矩阵 S</text>
+<path d="M333 166 V215" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M327 213h12l-6 10Z" fill="#49617b"/>
+<rect x="54.0" y="223" width="558" height="46" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="333" y="253" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">衰减旧状态，得到暂存矩阵 A</text>
+<path d="M333 269 V318" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M327 316h12l-6 10Z" fill="#49617b"/>
+<rect x="54.0" y="326" width="558" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="333" y="356" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">用当前键 k 从 A 中读出预测值</text>
+<path d="M333 372 V421" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M327 419h12l-6 10Z" fill="#49617b"/>
+<rect x="54.0" y="429" width="558" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="333" y="459" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">计算误差  =  当前值 v  −  预测值</text>
+<path d="M333 475 V524" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M327 522h12l-6 10Z" fill="#49617b"/>
+<rect x="54.0" y="532" width="558" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="333" y="562" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">新状态  =  A  +  写入强度 × 误差 × kᵀ</text>
+<path d="M333 578 V627" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M327 625h12l-6 10Z" fill="#49617b"/>
+<rect x="54.0" y="635" width="558" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="333" y="665" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">用当前查询 q 读取新状态</text>
+<rect x="688.0" y="223" width="280" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="828" y="253" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">衰减系数 α</text>
+<path d="M688 246 H622" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M623 240v12l-11 -6Z" fill="#49617b"/>
+<rect x="688.0" y="326" width="280" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="828" y="356" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">当前键 k</text>
+<path d="M688 349 H622" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M623 343v12l-11 -6Z" fill="#49617b"/>
+<rect x="688.0" y="429" width="280" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="828" y="459" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">当前值 v</text>
+<path d="M688 452 H622" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M623 446v12l-11 -6Z" fill="#49617b"/>
+<rect x="688.0" y="532" width="280" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="828" y="562" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">写入强度 β 与 k</text>
+<path d="M688 555 H622" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M623 549v12l-11 -6Z" fill="#49617b"/>
+<rect x="688.0" y="635" width="280" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="828" y="665" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">当前查询 q</text>
+<path d="M688 658 H622" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M623 652v12l-11 -6Z" fill="#49617b"/>
+<path d="M54 555 H25 V143 H44" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M42 143 H46" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M44 137v12l10 -6Z" fill="#007362"/>
+<text x="500" y="750" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#49617b">绿色回路将新状态传给下一步。短卷积另存最近几个位置的输入。</text>
+</svg>
