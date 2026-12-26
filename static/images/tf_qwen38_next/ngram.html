@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N-gram 嵌入的训练与推理</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 960px; width: 100%; min-width: 0; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Qwen3.8-Flash-Next</p>
+    <h1>N-gram 嵌入的训练与推理</h1>
+
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ngram-title ngram-desc">
+        <title id="ngram-title">N-gram 嵌入的训练与推理</title>
+        <desc id="ngram-desc">训练时并行构造各位置的键，解码时只处理新增位置，查表预取与第一层计算重叠，在第二层门控融合。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+
+
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+
+        <path d="M244 176 V184 Q244 192 252 192 H392 Q400 192 400 200 V216" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M400 296 V312 Q400 320 392 320 H252 Q244 320 244 328 V348" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M244 436 V456 Q244 464 252 464 H392 Q400 464 400 472 V492" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="5,4"/>
+<path d="M716 176 V184 Q716 192 708 192 H568 Q560 192 560 200 V216" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M560 296 V312 Q560 320 568 320 H708 Q716 320 716 328 V348" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M716 436 V456 Q716 464 708 464 H568 Q560 464 560 472 V492" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="244" y="40" text-anchor="middle" fill="#2d3142" font-size="24" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">训练</text>
+<text x="244" y="72" text-anchor="middle" fill="#4f5d75" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">并行构造各位置的查找键</text>
+<rect x="60" y="92" width="112" height="44" rx="4" fill="#e3e6eb" stroke="none" stroke-width="1.5"/>
+<text x="116" y="121" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist Mono', Menlo, monospace" font-weight="600">A B C</text>
+<rect x="188" y="92" width="112" height="44" rx="4" fill="#e3e6eb" stroke="none" stroke-width="1.5"/>
+<text x="244" y="121" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist Mono', Menlo, monospace" font-weight="600">B C D</text>
+<rect x="316" y="92" width="112" height="44" rx="4" fill="#e3e6eb" stroke="none" stroke-width="1.5"/>
+<text x="372" y="121" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist Mono', Menlo, monospace" font-weight="600">C D E</text>
+<text x="244" y="160" text-anchor="middle" fill="#5a6580" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">输入 A B C D E，略去不足 3 项的前缀</text>
+<text x="716" y="40" text-anchor="middle" fill="#2d3142" font-size="24" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">推理 · 自回归解码</text>
+<text x="716" y="72" text-anchor="middle" fill="#4f5d75" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">新增 E 时只构造当前键</text>
+<rect x="660" y="92" width="112" height="44" rx="4" fill="#e3e6eb" stroke="none" stroke-width="1.5"/>
+<text x="716" y="121" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist Mono', Menlo, monospace" font-weight="600">C D E</text>
+<text x="716" y="160" text-anchor="middle" fill="#5a6580" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">已有 A B C D，当前输入 E</text>
+<path d="M480 24 V164" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="240" y="216" width="480" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.5"/>
+<text x="480" y="250" text-anchor="middle" fill="#2d3142" font-size="23" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">用最近 3 个 token 组成查找键</text>
+<text x="480" y="280" text-anchor="middle" fill="#4f5d75" font-size="18" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">以当前位置结尾，示例采用 3-gram</text>
+<rect x="40" y="348" width="408" height="88" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.5"/>
+<text x="244" y="382" text-anchor="middle" fill="#2d3142" font-size="23" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">多头哈希查表</text>
+<text x="244" y="412" text-anchor="middle" fill="#4f5d75" font-size="18" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">从主机内存异步预取嵌入向量</text>
+<rect x="512" y="348" width="408" height="88" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.5"/>
+<text x="716" y="382" text-anchor="middle" fill="#2d3142" font-size="23" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">主干计算第 1 层</text>
+<text x="716" y="412" text-anchor="middle" fill="#4f5d75" font-size="18" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">用输入 token 计算隐藏状态</text>
+<rect x="240" y="492" width="480" height="84" rx="6" fill="#f1e7e4" stroke="#bf4520" stroke-width="1.5"/>
+<text x="480" y="526" text-anchor="middle" fill="#bf4520" font-size="23" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">第 2 层 · 上下文门控</text>
+<text x="480" y="556" text-anchor="middle" fill="#4f5d75" font-size="18" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">根据隐藏状态将查表结果加到残差流</text>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

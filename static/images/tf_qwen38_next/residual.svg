@@ -1,0 +1,160 @@
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="residual-title residual-desc">
+        <title id="residual-title">四种残差结构的读写方式</title>
+        <desc id="residual-desc">标准残差只有一条流，简化 AltUp 轮流写入，mHC 混合分支，GR 按通道门控读取并保留各分支旧状态。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+
+
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+
+        <path d="M140 24 V524" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<path d="M336 24 V524" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<path d="M532 24 V524" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<path d="M728 24 V524" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<path d="M24 100 H936" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<path d="M24 268 H936" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<path d="M24 404 H936" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<path d="M24 532 H936" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="80" y="52" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">结构</text>
+<text x="80" y="80" text-anchor="middle" fill="#5a6580" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">残差流</text>
+<text x="80" y="172" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">读取</text>
+<text x="80" y="200" text-anchor="middle" fill="#5a6580" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">权重</text>
+<text x="80" y="328" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">旧状态</text>
+<text x="80" y="356" text-anchor="middle" fill="#5a6580" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">分支混合</text>
+<text x="80" y="456" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">写回</text>
+<text x="80" y="484" text-anchor="middle" fill="#5a6580" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">输出权重</text>
+<text x="240" y="52" text-anchor="middle" fill="#2d3142" font-size="23" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="700">标准残差</text>
+<text x="240" y="80" text-anchor="middle" fill="#4f5d75" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">单分支</text>
+<rect x="224" y="388" width="32" height="32" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.5"/>
+<text x="240" y="413" text-anchor="middle" fill="#4f5d75" font-size="30" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">+</text>
+<rect x="192" y="124" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="216" y="124" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="240" y="124" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="264" y="124" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<text x="240" y="216" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">直接读取</text>
+<text x="240" y="244" text-anchor="middle" fill="#4f5d75" font-size="16" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">预归一化</text>
+<path d="M240 284 V332" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="240" y="366" text-anchor="middle" fill="#2d3142" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">原样保留</text>
+<rect x="228" y="424" width="20" height="24" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<text x="240" y="480" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">加回原分支</text>
+<text x="240" y="506" text-anchor="middle" fill="#4f5d75" font-size="16" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">权重为 1</text>
+<text x="436" y="52" text-anchor="middle" fill="#2d3142" font-size="23" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="700">简化 AltUp</text>
+<text x="436" y="80" text-anchor="middle" fill="#4f5d75" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">四分支</text>
+<rect x="420" y="388" width="32" height="32" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.5"/>
+<text x="436" y="413" text-anchor="middle" fill="#4f5d75" font-size="30" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">+</text>
+<rect x="388" y="124" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="412" y="124" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="436" y="124" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="460" y="124" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="388" y="140" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="412" y="140" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="436" y="140" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="460" y="140" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="388" y="156" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="412" y="156" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="436" y="156" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="460" y="156" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="388" y="172" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="412" y="172" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="436" y="172" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="460" y="172" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<text x="436" y="216" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">固定加权</text>
+<text x="436" y="244" text-anchor="middle" fill="#4f5d75" font-size="16" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">每分支一个标量</text>
+<path d="M400 284 V332" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M424 284 V332" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M448 284 V332" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M472 284 V332" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="436" y="366" text-anchor="middle" fill="#2d3142" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">原样保留</text>
+<rect x="388" y="424" width="20" height="24" rx="2" fill="#e5e7eb" stroke="none" stroke-width="1.5"/>
+<rect x="412" y="424" width="20" height="24" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="436" y="424" width="20" height="24" rx="2" fill="#e5e7eb" stroke="none" stroke-width="1.5"/>
+<rect x="460" y="424" width="20" height="24" rx="2" fill="#e5e7eb" stroke="none" stroke-width="1.5"/>
+<text x="436" y="480" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">轮流写一支</text>
+<text x="436" y="506" text-anchor="middle" fill="#4f5d75" font-size="16" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">由子层编号决定</text>
+<text x="632" y="52" text-anchor="middle" fill="#2d3142" font-size="23" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="700">mHC</text>
+<text x="632" y="80" text-anchor="middle" fill="#4f5d75" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">四分支</text>
+<rect x="616" y="388" width="32" height="32" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.5"/>
+<text x="632" y="413" text-anchor="middle" fill="#4f5d75" font-size="30" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">+</text>
+<rect x="584" y="124" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="124" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="632" y="124" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="656" y="124" width="20" height="12" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="584" y="140" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="140" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="632" y="140" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="656" y="140" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="584" y="156" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="156" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="632" y="156" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="656" y="156" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="584" y="172" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="172" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="632" y="172" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="656" y="172" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<text x="632" y="216" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">动态加权</text>
+<text x="632" y="244" text-anchor="middle" fill="#4f5d75" font-size="16" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">每分支一个标量</text>
+<rect x="584" y="276" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="276" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="632" y="276" width="20" height="12" rx="2" fill="#e5e7eb" stroke="none" stroke-width="1.5"/>
+<rect x="656" y="276" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="584" y="292" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="292" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="632" y="292" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="656" y="292" width="20" height="12" rx="2" fill="#e5e7eb" stroke="none" stroke-width="1.5"/>
+<rect x="584" y="308" width="20" height="12" rx="2" fill="#e5e7eb" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="308" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="632" y="308" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="656" y="308" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="584" y="324" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="324" width="20" height="12" rx="2" fill="#e5e7eb" stroke="none" stroke-width="1.5"/>
+<rect x="632" y="324" width="20" height="12" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="656" y="324" width="20" height="12" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<text x="632" y="366" text-anchor="middle" fill="#2d3142" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">双随机矩阵混合</text>
+<rect x="584" y="424" width="20" height="24" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="608" y="424" width="20" height="24" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="632" y="424" width="20" height="24" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="656" y="424" width="20" height="24" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<text x="632" y="480" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">各分支加权写入</text>
+<text x="632" y="506" text-anchor="middle" fill="#4f5d75" font-size="16" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">每分支一个标量</text>
+<text x="828" y="52" text-anchor="middle" fill="#bf4520" font-size="23" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="700">GR</text>
+<text x="828" y="80" text-anchor="middle" fill="#4f5d75" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">四分支</text>
+<rect x="812" y="388" width="32" height="32" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.5"/>
+<text x="828" y="413" text-anchor="middle" fill="#4f5d75" font-size="30" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">+</text>
+<rect x="780" y="124" width="20" height="12" rx="2" fill="#e29d84" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="124" width="20" height="12" rx="2" fill="#bf4520" stroke="none" stroke-width="1.5"/>
+<rect x="828" y="124" width="20" height="12" rx="2" fill="#e29d84" stroke="none" stroke-width="1.5"/>
+<rect x="852" y="124" width="20" height="12" rx="2" fill="#f4d8cb" stroke="none" stroke-width="1.5"/>
+<rect x="780" y="140" width="20" height="12" rx="2" fill="#cd6a47" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="140" width="20" height="12" rx="2" fill="#e29d84" stroke="none" stroke-width="1.5"/>
+<rect x="828" y="140" width="20" height="12" rx="2" fill="#f4d8cb" stroke="none" stroke-width="1.5"/>
+<rect x="852" y="140" width="20" height="12" rx="2" fill="#bf4520" stroke="none" stroke-width="1.5"/>
+<rect x="780" y="156" width="20" height="12" rx="2" fill="#bf4520" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="156" width="20" height="12" rx="2" fill="#f4d8cb" stroke="none" stroke-width="1.5"/>
+<rect x="828" y="156" width="20" height="12" rx="2" fill="#cd6a47" stroke="none" stroke-width="1.5"/>
+<rect x="852" y="156" width="20" height="12" rx="2" fill="#e29d84" stroke="none" stroke-width="1.5"/>
+<rect x="780" y="172" width="20" height="12" rx="2" fill="#f4d8cb" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="172" width="20" height="12" rx="2" fill="#e29d84" stroke="none" stroke-width="1.5"/>
+<rect x="828" y="172" width="20" height="12" rx="2" fill="#bf4520" stroke="none" stroke-width="1.5"/>
+<rect x="852" y="172" width="20" height="12" rx="2" fill="#cd6a47" stroke="none" stroke-width="1.5"/>
+<text x="828" y="216" text-anchor="middle" fill="#bf4520" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">逐通道门控</text>
+<text x="828" y="244" text-anchor="middle" fill="#4f5d75" font-size="16" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">每个元素一个门</text>
+<path d="M792 284 V332" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M816 284 V332" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M840 284 V332" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M864 284 V332" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="828" y="366" text-anchor="middle" fill="#2d3142" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">原样保留</text>
+<rect x="780" y="424" width="20" height="24" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<rect x="804" y="424" width="20" height="24" rx="2" fill="#2d3142" stroke="none" stroke-width="1.5"/>
+<rect x="828" y="424" width="20" height="24" rx="2" fill="#aeb8c9" stroke="none" stroke-width="1.5"/>
+<rect x="852" y="424" width="20" height="24" rx="2" fill="#68778f" stroke="none" stroke-width="1.5"/>
+<text x="828" y="480" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">各分支加权写入</text>
+<text x="828" y="506" text-anchor="middle" fill="#4f5d75" font-size="16" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">每分支一个标量</text>
+<text x="480" y="572" text-anchor="middle" fill="#4f5d75" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">读取权重按分支分行、按通道分列。颜色深浅仅作示意。新状态 = 旧状态处理结果 + 写回量。</text>
+
+      </svg>

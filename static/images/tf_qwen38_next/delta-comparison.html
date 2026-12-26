@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeltaNet、Mamba-2 与 GDN 的状态更新</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;   /* white-smoke */
+      --color-ink:     #2d3142;   /* jet-black */
+      --color-muted:   #4f5d75;   /* blue-slate */
+      --color-accent:  #bf4520;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 960px; width: 100%; min-width: 0; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Qwen3.8-Flash-Next</p>
+    <h1>DeltaNet、Mamba-2 与 GDN 的状态更新</h1>
+
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="delta-comparison-title delta-comparison-desc">
+        <title id="delta-comparison-title">DeltaNet、Mamba-2 与 GDN 的状态更新</title>
+        <desc id="delta-comparison-desc">在两个正交单位键的例子中，DeltaNet 只修正当前键，Mamba-2 衰减后累加，GDN 衰减后再按误差修正。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+
+
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+
+        <text x="480" y="40" text-anchor="middle" fill="#2d3142" font-size="27" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">同一个键再次出现，旧值会怎样变化？</text>
+<text x="480" y="76" text-anchor="middle" fill="#4f5d75" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">初始读数为 A = 4、B = 8。本次向 A 写入目标值 10，观察两个键的读数。</text>
+<path d="M24 100 H936" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<path d="M328 120 V516" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<path d="M632 120 V516" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="176" y="148" text-anchor="middle" fill="#2d3142" font-size="27" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="700">DeltaNet</text>
+<text x="176" y="180" text-anchor="middle" fill="#4f5d75" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">只修正当前键</text>
+<path d="M176 272 V304" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M176 384 V416" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="48" y="204" width="256" height="68" rx="6" fill="#e7e9ed" stroke="none" stroke-width="1.5"/>
+<text x="176" y="231" text-anchor="middle" fill="#4f5d75" font-size="18" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">保留旧状态</text>
+<text x="176" y="258" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist Mono', Menlo, monospace" font-weight="600">A = 4   ·   B = 8</text>
+<rect x="48" y="304" width="256" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.5"/>
+<text x="176" y="334" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">写入一半误差</text>
+<text x="176" y="365" text-anchor="middle" fill="#2d3142" font-size="18" font-family="'Geist Mono', Menlo, monospace" font-weight="500">(10 − 4) × 0.5 = 3</text>
+<text x="64" y="444" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">A</text>
+<rect x="88" y="428" width="168" height="16" rx="0" fill="#dfe2e7" stroke="none" stroke-width="1.5"/>
+<rect x="88" y="428" width="98" height="16" rx="0" fill="#4f5d75" stroke="none" stroke-width="1.5"/>
+<text x="288" y="444" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">7</text>
+<text x="64" y="488" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">B</text>
+<rect x="88" y="472" width="168" height="16" rx="0" fill="#dfe2e7" stroke="none" stroke-width="1.5"/>
+<rect x="88" y="472" width="112" height="16" rx="0" fill="#8f9bb1" stroke="none" stroke-width="1.5"/>
+<text x="288" y="488" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">8</text>
+<text x="480" y="148" text-anchor="middle" fill="#2d3142" font-size="27" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="700">Mamba-2</text>
+<text x="480" y="180" text-anchor="middle" fill="#4f5d75" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">整体衰减后直接累加</text>
+<path d="M480 272 V304" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M480 384 V416" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="352" y="204" width="256" height="68" rx="6" fill="#e7e9ed" stroke="none" stroke-width="1.5"/>
+<text x="480" y="231" text-anchor="middle" fill="#4f5d75" font-size="18" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">旧状态减半</text>
+<text x="480" y="258" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist Mono', Menlo, monospace" font-weight="600">A = 2   ·   B = 4</text>
+<rect x="352" y="304" width="256" height="80" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.5"/>
+<text x="480" y="334" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">写入目标值</text>
+<text x="480" y="365" text-anchor="middle" fill="#2d3142" font-size="18" font-family="'Geist Mono', Menlo, monospace" font-weight="500">10</text>
+<text x="368" y="444" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">A</text>
+<rect x="392" y="428" width="168" height="16" rx="0" fill="#dfe2e7" stroke="none" stroke-width="1.5"/>
+<rect x="392" y="428" width="168" height="16" rx="0" fill="#4f5d75" stroke="none" stroke-width="1.5"/>
+<text x="592" y="444" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">12</text>
+<text x="368" y="488" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">B</text>
+<rect x="392" y="472" width="168" height="16" rx="0" fill="#dfe2e7" stroke="none" stroke-width="1.5"/>
+<rect x="392" y="472" width="56" height="16" rx="0" fill="#8f9bb1" stroke="none" stroke-width="1.5"/>
+<text x="592" y="488" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">4</text>
+<text x="784" y="148" text-anchor="middle" fill="#bf4520" font-size="27" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="700">GDN</text>
+<text x="784" y="180" text-anchor="middle" fill="#4f5d75" font-size="19" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">整体衰减后修正当前键</text>
+<path d="M784 272 V304" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M784 384 V416" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="656" y="204" width="256" height="68" rx="6" fill="#e7e9ed" stroke="none" stroke-width="1.5"/>
+<text x="784" y="231" text-anchor="middle" fill="#4f5d75" font-size="18" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">旧状态减半</text>
+<text x="784" y="258" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist Mono', Menlo, monospace" font-weight="600">A = 2   ·   B = 4</text>
+<rect x="656" y="304" width="256" height="80" rx="6" fill="#f1e7e4" stroke="#bf4520" stroke-width="1.5"/>
+<text x="784" y="334" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="600">写入一半误差</text>
+<text x="784" y="365" text-anchor="middle" fill="#2d3142" font-size="18" font-family="'Geist Mono', Menlo, monospace" font-weight="500">(10 − 2) × 0.5 = 4</text>
+<text x="672" y="444" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">A</text>
+<rect x="696" y="428" width="168" height="16" rx="0" fill="#dfe2e7" stroke="none" stroke-width="1.5"/>
+<rect x="696" y="428" width="84" height="16" rx="0" fill="#bf4520" stroke="none" stroke-width="1.5"/>
+<text x="896" y="444" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">6</text>
+<text x="672" y="488" text-anchor="middle" fill="#2d3142" font-size="20" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">B</text>
+<rect x="696" y="472" width="168" height="16" rx="0" fill="#dfe2e7" stroke="none" stroke-width="1.5"/>
+<rect x="696" y="472" width="56" height="16" rx="0" fill="#8f9bb1" stroke="none" stroke-width="1.5"/>
+<text x="896" y="488" text-anchor="middle" fill="#2d3142" font-size="21" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="650">4</text>
+<path d="M24 524 H936" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="480" y="555" text-anchor="middle" fill="#4f5d75" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">简化为单头、标量值，A 和 B 是相互正交的单位键。条形长度表示更新后的读数。</text>
+<text x="480" y="582" text-anchor="middle" fill="#4f5d75" font-size="17" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-weight="500">Mamba-2 与 GDN 的衰减系数 α = 0.5，DeltaNet 与 GDN 的写入系数 β = 0.5。</text>
+
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
