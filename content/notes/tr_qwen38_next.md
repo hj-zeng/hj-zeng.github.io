@@ -2,6 +2,7 @@
 title: "Qwen3.8-Next 报告总结"
 date: 2026-12-25
 draft: false
+aliases: ["/notes/tf_qwen38_next/"]
 weight: 7450
 tags: ["TechReport"]
 math: true

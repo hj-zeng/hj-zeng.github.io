@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1240" viewBox="0 0 1000 1240">
+<rect x="0" y="0" width="1000" height="1240" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="32" y="44" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="31" fill="#132d47">QSA   /   从历史分块到逐 token 注意力</text>
+<text x="33" y="81" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="400" font-size="20" fill="#49617b">索引器决定读取哪些位置，主注意力使用这些位置的原始 K/V 计算输出。</text>
+<rect x="205.0" y="111" width="590" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="141" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="white">混合后的隐藏向量   [B, T, 2048]</text>
+<path d="M500 157 v20 M255 177 H745" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M255 177 V193" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M249 191h12l-6 10Z" fill="#49617b"/>
+<path d="M745 177 V193" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M739 191h12l-6 10Z" fill="#49617b"/>
+<rect x="29" y="201" width="452" height="431" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="255.0" y="235" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">索引器  ·  MQA</text>
+<rect x="46.5" y="260" width="417" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="255" y="290" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">index_qk_proj   2048 → 640</text>
+<path d="M255 306 V324" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M249 322h12l-6 10Z" fill="#49617b"/>
+<rect x="46.5" y="332" width="417" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="255" y="362" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">4 个 Q 头 + 1 个 K 头，各 128 维</text>
+<path d="M255 378 V396" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M249 394h12l-6 10Z" fill="#49617b"/>
+<rect x="46.5" y="404" width="417" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="255" y="434" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">每 4 个索引 K 取均值</text>
+<path d="M255 450 V468" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M249 466h12l-6 10Z" fill="#49617b"/>
+<rect x="46.5" y="476" width="417" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="255" y="506" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">归一化并按块起点旋转位置编码</text>
+<path d="M255 522 V540" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M249 538h12l-6 10Z" fill="#49617b"/>
+<rect x="46.5" y="548" width="417" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="255" y="578" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">用 4 个查询头打分并选 Top 512 块</text>
+<rect x="519" y="201" width="452" height="431" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="745.0" y="235" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">主注意力  ·  GQA</text>
+<rect x="536.5" y="260" width="417" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="745" y="290" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">q_proj   2048 → 8192</text>
+<path d="M745 306 V324" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M739 322h12l-6 10Z" fill="#49617b"/>
+<rect x="536.5" y="332" width="417" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="745" y="362" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">拆为 Q 4096 和输出门控 4096</text>
+<path d="M745 378 V396" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M739 394h12l-6 10Z" fill="#49617b"/>
+<rect x="536.5" y="404" width="417" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="745" y="434" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">K、V 各 512 维，分成 2 个头</text>
+<path d="M745 450 V468" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M739 466h12l-6 10Z" fill="#49617b"/>
+<rect x="536.5" y="476" width="417" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="745" y="506" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">Q/K 归一化，部分维度应用 RoPE</text>
+<path d="M745 522 V540" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M739 538h12l-6 10Z" fill="#49617b"/>
+<rect x="536.5" y="548" width="417" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="745" y="578" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">追加原始 K/V 到历史缓存</text>
+<path d="M255 632 v19 H745 v-19" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M500 651 V676" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 674h12l-6 10Z" fill="#49617b"/>
+<rect x="54.5" y="684" width="891" height="46" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="714" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">选中块展开为原始位置   +   当前不满 4 个 token 的尾块</text>
+<path d="M500 730 V751" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 749h12l-6 10Z" fill="#49617b"/>
+<rect x="54.5" y="759" width="891" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="789" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">按因果掩码计算注意力   ·   每 8 个查询头共享一组 K/V</text>
+<path d="M500 805 V823" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 821h12l-6 10Z" fill="#49617b"/>
+<rect x="54.5" y="831" width="891" height="46" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="861" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">合并 16 个头 → 乘 sigmoid 门控 → o_proj   4096 → 2048</text>
+<path d="M500 877 V897" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 895h12l-6 10Z" fill="#49617b"/>
+<rect x="215.0" y="905" width="570" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="935" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="white">回写四条残差流</text>
+<rect x="30" y="987" width="940" height="224" fill="#f7f9fc" stroke="#b7c8dc" stroke-width="1.6" rx="12"/>
+<text x="58" y="1029" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="21" fill="#132d47">示例   /   将预算缩小到 2 个完整块，当前共有 19 个位置</text>
+<rect x="67" y="1055" width="38" height="43" fill="#007362" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="86" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">1</text>
+<rect x="111" y="1055" width="38" height="43" fill="#007362" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="130" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">2</text>
+<rect x="155" y="1055" width="38" height="43" fill="#007362" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="174" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">3</text>
+<rect x="199" y="1055" width="38" height="43" fill="#007362" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="218" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">4</text>
+<rect x="255" y="1055" width="38" height="43" fill="#d4dee9" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="274" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#49617b">5</text>
+<rect x="299" y="1055" width="38" height="43" fill="#d4dee9" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="318" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#49617b">6</text>
+<rect x="343" y="1055" width="38" height="43" fill="#d4dee9" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="362" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#49617b">7</text>
+<rect x="387" y="1055" width="38" height="43" fill="#d4dee9" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="406" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#49617b">8</text>
+<rect x="443" y="1055" width="38" height="43" fill="#007362" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="462" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">9</text>
+<rect x="487" y="1055" width="38" height="43" fill="#007362" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="506" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">10</text>
+<rect x="531" y="1055" width="38" height="43" fill="#007362" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="550" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">11</text>
+<rect x="575" y="1055" width="38" height="43" fill="#007362" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="594" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">12</text>
+<rect x="631" y="1055" width="38" height="43" fill="#d4dee9" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="650" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#49617b">13</text>
+<rect x="675" y="1055" width="38" height="43" fill="#d4dee9" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="694" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#49617b">14</text>
+<rect x="719" y="1055" width="38" height="43" fill="#d4dee9" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="738" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#49617b">15</text>
+<rect x="763" y="1055" width="38" height="43" fill="#d4dee9" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="782" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#49617b">16</text>
+<rect x="819" y="1055" width="38" height="43" fill="#ad550d" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="838" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">17</text>
+<rect x="863" y="1055" width="38" height="43" fill="#ad550d" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="882" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">18</text>
+<rect x="907" y="1055" width="38" height="43" fill="#ad550d" stroke="none" stroke-width="1.6" rx="6"/>
+<text x="926" y="1084" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="white">19</text>
+<text x="500" y="1142" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#49617b">绿色块 1、3 入选，橙色尾块直接保留。本次主注意力可读 8 + 3 个位置。</text>
+<text x="500" y="1181" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="20" fill="#49617b">灰色位置仍在缓存中，后续查询可能再次选中。</text>
+</svg>

@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="3885" viewBox="0 0 1160 3885"><title>Qwen4-35B-A3B 多模态前向传播</title>
+<rect x="0" y="0" width="1160" height="3885" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="38" y="54" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="37" fill="#132d47">Qwen4-35B-A3B  前向传播</text>
+<text x="1120" y="53" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="end" font-weight="400" font-size="22" fill="#49617b">视觉编码器  +  混合注意力  +  MoE</text>
+<rect x="365" y="87" width="430" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="580.0" y="118" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">图像或视频  ·  RGB</text>
+<path d="M580 133 V150" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 148h12l-6 10Z" fill="#49617b"/>
+<rect x="190.0" y="158" width="780" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="580" y="188" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">patch_embed   ·   Conv3d  核与步长 2 × 16 × 16   →   [N, 1152]</text>
+<path d="M580 204 V220" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 218h12l-6 10Z" fill="#49617b"/>
+<rect x="255.0" y="228" width="650" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="580" y="258" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">加上插值后的位置嵌入   [N, 1152]</text>
+<rect x="26" y="299" width="1108" height="644" fill="#f7f9fc" stroke="#b7c8dc" stroke-width="1.6" rx="20"/>
+<rect x="49" y="319" width="254" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="176.0" y="350" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">视觉编码层  ×27</text>
+<text x="1106" y="333" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="end" font-weight="400" font-size="19" fill="#49617b">model.visual.blocks.0–26</text>
+<path d="M580 274 V377" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 375h12l-6 10Z" fill="#49617b"/>
+<path d="M580 354 H1080 V709 H607" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="580" cy="354" r="5" fill="#ad550d"/><path d="M610 703v12l-10 -6Z" fill="#ad550d"/>
+<circle cx="580" cy="709" r="20" stroke="#ad550d" stroke-width="2" fill="#fff6e9"/>
+<path d="M570 709h20 M580 699v20" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1046" y="687" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#ad550d">残差</text>
+<text x="62" y="416" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="22" fill="#1558ab">01   视觉自注意力</text>
+<rect x="380.0" y="385" width="400" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="580" y="415" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">norm1  ·  LayerNorm</text>
+<path d="M580 431 V447" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 445h12l-6 10Z" fill="#49617b"/>
+<rect x="320.0" y="455" width="520" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="580" y="485" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">attn.qkv    1152 → 3456</text>
+<path d="M580 501 V523 M261 523 H899" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M261 523 V538" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M255 536h12l-6 10Z" fill="#49617b"/>
+<path d="M580 523 V538" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 536h12l-6 10Z" fill="#49617b"/>
+<path d="M899 523 V538" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M893 536h12l-6 10Z" fill="#49617b"/>
+<rect x="126.0" y="546" width="270" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="261" y="576" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">Q   16 × 72  ·  2D RoPE</text>
+<rect x="445.0" y="546" width="270" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="580" y="576" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">K   16 × 72  ·  2D RoPE</text>
+<rect x="764.0" y="546" width="270" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="899" y="576" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">V   16 × 72</text>
+<path d="M261 592 V613" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M580 592 V613" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M899 592 V613" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M261 613 H899" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M580 613 V629" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 627h12l-6 10Z" fill="#49617b"/>
+<rect x="182.5" y="637" width="795" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="580" y="667" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">非因果自注意力   →   拼接 16 个头   →   attn.proj    1152 → 1152</text>
+<path d="M580 683 V681" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 679h12l-6 10Z" fill="#49617b"/>
+<path d="M580 729 V766" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 764h12l-6 10Z" fill="#49617b"/>
+<path d="M580 751 H1080 V914 H607" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="580" cy="751" r="5" fill="#ad550d"/><path d="M610 908v12l-10 -6Z" fill="#ad550d"/>
+<circle cx="580" cy="914" r="20" stroke="#ad550d" stroke-width="2" fill="#fff6e9"/>
+<path d="M570 914h20 M580 904v20" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1046" y="892" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="18" fill="#ad550d">残差</text>
+<text x="62" y="805" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="22" fill="#007362">02   视觉 MLP</text>
+<rect x="380.0" y="774" width="400" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="580" y="804" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">norm2  ·  LayerNorm</text>
+<path d="M580 820 V836" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 834h12l-6 10Z" fill="#49617b"/>
+<rect x="185.0" y="844" width="790" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="580" y="874" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">linear_fc1   1152 → 4304    →    GELU    →    linear_fc2   4304 → 1152</text>
+<path d="M580 890 V886" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 884h12l-6 10Z" fill="#49617b"/>
+<path d="M580 934 V960 H347" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="28" y="976" width="638" height="286" fill="#f7f9fc" stroke="#b7c8dc" stroke-width="1.6" rx="16"/>
+<path d="M347 960 V986" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M341 984h12l-6 10Z" fill="#49617b"/>
+<rect x="49.0" y="994" width="596" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="347" y="1024" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">Merger   ·   LayerNorm  →  2 × 2 空间拼接</text>
+<path d="M347 1040 V1056" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M341 1054h12l-6 10Z" fill="#49617b"/>
+<rect x="49.0" y="1064" width="596" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="347" y="1094" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">[N/4, 4608]   →   linear_fc1   4608 → 4608</text>
+<path d="M347 1110 V1126" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M341 1124h12l-6 10Z" fill="#49617b"/>
+<rect x="49.0" y="1134" width="596" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="347" y="1164" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">GELU   →   linear_fc2   4608 → 2048</text>
+<path d="M347 1180 V1196" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M341 1194h12l-6 10Z" fill="#49617b"/>
+<rect x="49.0" y="1204" width="596" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="347" y="1234" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">视觉向量   [N/4, 2048]</text>
+<rect x="696" y="994" width="432" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="912.0" y="1025" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">文本与视觉占位符  ·  input_ids</text>
+<path d="M912 1040 V1056" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M906 1054h12l-6 10Z" fill="#49617b"/>
+<rect x="696.0" y="1064" width="432" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="912" y="1094" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">词表大小   248320</text>
+<path d="M912 1110 V1126" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M906 1124h12l-6 10Z" fill="#49617b"/>
+<rect x="696.0" y="1134" width="432" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="912" y="1164" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">embed_tokens   ·   2048 维</text>
+<path d="M912 1180 V1196" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M906 1194h12l-6 10Z" fill="#49617b"/>
+<rect x="696.0" y="1204" width="432" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="912" y="1234" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">序列嵌入   [B, T, 2048]</text>
+<path d="M347 1250 V1286" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M341 1284h12l-6 10Z" fill="#49617b"/>
+<path d="M912 1250 V1286" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M906 1284h12l-6 10Z" fill="#49617b"/>
+<rect x="90.5" y="1294" width="979" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="580" y="1324" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">用视觉向量替换对应的占位嵌入   →   [B, T, 2048]   ·   纯文本直接使用词嵌入</text>
+<path d="M580 1340 V1357" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 1355h12l-6 10Z" fill="#49617b"/>
+<rect x="98.5" y="1365" width="963" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="580" y="1395" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">复制 4 份  →  四路残差  [B, T, 4, 2048]   ·   展平宽度 8192</text>
+<rect x="26" y="1440" width="1108" height="350" fill="#f7f9fc" stroke="#b7c8dc" stroke-width="1.6" rx="20"/>
+<rect x="47" y="1458" width="325" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="209.5" y="1489" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">PLE   ·   仅第 2 层入口</text>
+<text x="1100" y="1489" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="end" font-weight="400" font-size="20" fill="#49617b">附加分支，其他 39 层跳过</text>
+<rect x="79.0" y="1531" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="323" y="1561" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">二元组  ·  8 路哈希 × 128 维</text>
+<rect x="593.0" y="1531" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="837" y="1561" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">三元组  ·  8 路哈希 × 128 维</text>
+<path d="M323 1577 V1598" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M837 1577 V1598" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 1598 H837" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M580 1598 V1613" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 1611h12l-6 10Z" fill="#49617b"/>
+<rect x="141.0" y="1621" width="878" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="580" y="1651" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">拼接为 2048 维   →   key_proj  8192 维，value_proj  2048 维</text>
+<path d="M580 1667 V1684" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 1682h12l-6 10Z" fill="#49617b"/>
+<rect x="126.5" y="1692" width="907" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="580" y="1722" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">与当前四路状态分别计算门控   →   加入短卷积结果   →   注入残差</text>
+<text x="580" y="1771" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="19" fill="#49617b">查表使用当前及前两个 token 的 ID，以下每组仅第一组的第 2 层执行此分支。</text>
+<rect x="26" y="1814" width="1108" height="1730" fill="#f7f9fc" stroke="#b7c8dc" stroke-width="1.6" rx="20"/>
+<rect x="47" y="1833" width="325" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="209.5" y="1864" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">语言主干  ·  4 层一组 ×10</text>
+<text x="1100" y="1864" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="end" font-weight="400" font-size="20" fill="#49617b">A ×3 → B ×1   ·   各层独立权重</text>
+<rect x="48" y="1905" width="1064" height="725" fill="white" stroke="#bccde0" stroke-width="1.6" rx="12"/>
+<text x="73" y="1945" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="22" fill="#1558ab">A   Gated DeltaNet 解码层  ×3</text>
+<text x="1080" y="1945" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="end" font-weight="400" font-size="20" fill="#49617b">卷积窗口 + 递归状态</text>
+<rect x="157.5" y="1973" width="845" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="580" y="2003" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">GR 读取   ·   四路分别 RMSNorm  →  逐元素门控  →  聚合为 2048 维</text>
+<path d="M580 2019 V2044 M323 2044 H837" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 2044 V2059" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M317 2057h12l-6 10Z" fill="#49617b"/>
+<path d="M837 2044 V2059" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M831 2057h12l-6 10Z" fill="#49617b"/>
+<rect x="79.0" y="2067" width="488" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="323" y="2097" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#1558ab">QKV   2048 → 8192  ·  短卷积 + SiLU</text>
+<rect x="593.0" y="2067" width="488" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="837" y="2097" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#1558ab">a、b 各 32 维  ·  z 为 4096 维</text>
+<path d="M323 2113 V2130" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M317 2128h12l-6 10Z" fill="#49617b"/>
+<rect x="79.0" y="2138" width="488" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="323" y="2168" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#1558ab">Q/K 各 16 × 128   ·   V 为 32 × 128</text>
+<path d="M837 2113 V2130" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M831 2128h12l-6 10Z" fill="#49617b"/>
+<rect x="593.0" y="2138" width="488" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="837" y="2168" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#1558ab">α 控制衰减，β 控制写入，z 调节输出</text>
+<path d="M323 2184 V2205" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M837 2184 V2205" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 2205 H837" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M580 2205 V2220" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 2218h12l-6 10Z" fill="#49617b"/>
+<rect x="130.0" y="2228" width="900" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="580" y="2258" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">更新 32 个递归矩阵并读取  →  门控 RMSNorm  →  out_proj   4096 → 2048</text>
+<path d="M580 2274 V2291" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 2289h12l-6 10Z" fill="#49617b"/>
+<rect x="147.5" y="2299" width="865" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="580" y="2329" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">GR 写回  ·  同一注意力输出分别缩放，加回四条原始残差流</text>
+<path d="M580 2345 V2362" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 2360h12l-6 10Z" fill="#49617b"/>
+<rect x="182.0" y="2370" width="796" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="580" y="2400" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">MoE 的 GR 读取   ·   4 × 2048 → 2048</text>
+<path d="M580 2416 V2441 M323 2441 H837" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 2441 V2456" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M317 2454h12l-6 10Z" fill="#49617b"/>
+<path d="M837 2441 V2456" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M831 2454h12l-6 10Z" fill="#49617b"/>
+<rect x="79.0" y="2464" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="323" y="2494" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">路由器  ·  256 选 8  →  加权求和</text>
+<rect x="593.0" y="2464" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="837" y="2494" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">共享专家 ×1   →   sigmoid 门控</text>
+<path d="M323 2510 V2531" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M837 2510 V2531" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 2531 H837" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M580 2531 V2546" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 2544h12l-6 10Z" fill="#49617b"/>
+<rect x="168.0" y="2554" width="824" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="580" y="2584" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">两路专家结果相加   →   按四个写入系数分别加回残差流</text>
+<path d="M580 2600 V2651" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 2649h12l-6 10Z" fill="#49617b"/>
+<rect x="48" y="2659" width="1064" height="855" fill="white" stroke="#bccde0" stroke-width="1.6" rx="12"/>
+<text x="73" y="2700" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="22" fill="#1558ab">B   Qwen Sparse Attention 解码层  ×1</text>
+<text x="1080" y="2700" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="end" font-weight="400" font-size="20" fill="#49617b">主 K/V + 块索引 + 尾块</text>
+<rect x="152.0" y="2726" width="856" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="580" y="2756" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">GR 读取   ·   四条 2048 维残差流混合成一个 2048 维输入</text>
+<path d="M580 2772 V2797 M323 2797 H837" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 2797 V2812" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M317 2810h12l-6 10Z" fill="#49617b"/>
+<path d="M837 2797 V2812" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M831 2810h12l-6 10Z" fill="#49617b"/>
+<rect x="79.0" y="2820" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="323" y="2850" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">索引器  ·  index_qk_proj   2048 → 640</text>
+<path d="M323 2866 V2879" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M317 2877h12l-6 10Z" fill="#49617b"/>
+<rect x="79.0" y="2887" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="323" y="2917" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">Q 为 4 × 128，K 为 1 × 128</text>
+<path d="M323 2933 V2946" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M317 2944h12l-6 10Z" fill="#49617b"/>
+<rect x="79.0" y="2954" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="323" y="2984" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">每 4 个索引 K 求均值  →  归一化</text>
+<path d="M323 3000 V3013" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M317 3011h12l-6 10Z" fill="#49617b"/>
+<rect x="79.0" y="3021" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="323" y="3051" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">Q 与块 K 各旋转 64 维  →  4 头打分</text>
+<path d="M323 3067 V3080" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M317 3078h12l-6 10Z" fill="#49617b"/>
+<rect x="79.0" y="3088" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="323" y="3118" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">选至多 512 块，展开位置后加上尾块</text>
+<rect x="593.0" y="2820" width="488" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="837" y="2850" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#1558ab">主注意力  ·  q_proj   2048 → 8192</text>
+<path d="M837 2866 V2879" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M831 2877h12l-6 10Z" fill="#49617b"/>
+<rect x="593.0" y="2887" width="488" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="837" y="2917" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#1558ab">Q 为 16 × 256，输出门控为 4096 维</text>
+<path d="M837 2933 V2946" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M831 2944h12l-6 10Z" fill="#49617b"/>
+<rect x="593.0" y="2954" width="488" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="837" y="2984" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#1558ab">K、V 各 2 × 256  ·  分别投影</text>
+<path d="M837 3000 V3013" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M831 3011h12l-6 10Z" fill="#49617b"/>
+<rect x="593.0" y="3021" width="488" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="837" y="3051" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#1558ab">Q/K 归一化，每头旋转 64 维</text>
+<path d="M837 3067 V3080" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M831 3078h12l-6 10Z" fill="#49617b"/>
+<rect x="593.0" y="3088" width="488" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="837" y="3118" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#1558ab">缓存主 K/V，保留逐 token 信息</text>
+<path d="M323 3134 V3155" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M837 3134 V3155" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 3155 H837" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M580 3155 V3170" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 3168h12l-6 10Z" fill="#49617b"/>
+<rect x="116.0" y="3178" width="928" height="46" fill="#eaf3ff" stroke="#9bbfe9" stroke-width="1.6" rx="12"/>
+<text x="580" y="3208" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">在入选位置上执行因果 GQA  →  乘 sigmoid 门控  →  o_proj   4096 → 2048</text>
+<path d="M580 3224 V3241" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 3239h12l-6 10Z" fill="#49617b"/>
+<rect x="139.0" y="3249" width="882" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="580" y="3279" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">GR 写回四路   →   MoE 的 GR 重新读取，得到 2048 维输入</text>
+<path d="M580 3295 V3320 M323 3320 H837" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 3320 V3335" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M317 3333h12l-6 10Z" fill="#49617b"/>
+<path d="M837 3320 V3335" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M831 3333h12l-6 10Z" fill="#49617b"/>
+<rect x="79.0" y="3343" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="323" y="3373" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">路由器  ·  256 选 8  →  加权求和</text>
+<rect x="593.0" y="3343" width="488" height="46" fill="#e6f7f3" stroke="#89cabe" stroke-width="1.6" rx="12"/>
+<text x="837" y="3373" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">共享专家 ×1   →   sigmoid 门控</text>
+<path d="M323 3389 V3410" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M837 3389 V3410" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 3410 H837" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M580 3410 V3425" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 3423h12l-6 10Z" fill="#49617b"/>
+<rect x="168.0" y="3433" width="824" height="46" fill="#fff6e9" stroke="#eabc88" stroke-width="1.6" rx="12"/>
+<text x="580" y="3463" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">两路专家结果相加   →   按四个写入系数分别加回残差流</text>
+<path d="M580 3479 V3563" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 3561h12l-6 10Z" fill="#49617b"/>
+<rect x="163.0" y="3571" width="834" height="46" fill="white" stroke="#c4d2e0" stroke-width="1.6" rx="12"/>
+<text x="580" y="3601" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">第 40 层后   ·   最终门控混合  8192 → 2048   →   lm_head  2048 → 248320</text>
+<path d="M580 3617 V3637" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M574 3635h12l-6 10Z" fill="#49617b"/>
+<rect x="343" y="3645" width="474" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="580.0" y="3676" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">logits    [B, T, 248320]</text>
+<rect x="30" y="3725" width="1100" height="125" fill="#f7f9fc" stroke="#bdcfe0" stroke-width="1.6" rx="12"/>
+<text x="580" y="3760" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#132d47">GR 读取门控投影为 8192 → 256 → 8192，写回门控投影为 8192 → 4。</text>
+<text x="580" y="3796" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="20" fill="#007362">每个专家使用 SwiGLU，gate 与 up 各 2048 → 512，down 为 512 → 2048。</text>
+<text x="580" y="3831" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="19" fill="#49617b">N 为视觉块总数，B 为批大小，T 为融合后的序列长度。图中省略辅助 MTP 分支。</text>
+</svg>

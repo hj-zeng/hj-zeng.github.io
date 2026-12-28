@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
+<rect x="0" y="0" width="1000" height="1400" fill="white" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="32" y="44" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="700" font-size="31" fill="#132d47">Qwen4-35B-A3B   /   PD 分离的数据流</text>
+<text x="33" y="81" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="start" font-weight="400" font-size="20" fill="#49617b">示例：单请求，提示词长 32,768，P 端采样首个输出 token。两端已加载同一版本的权重。</text>
+<rect x="183.0" y="111" width="634" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="141" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="white">请求进入 P 端   ·   输入 token、位置与采样参数</text>
+<path d="M500 157 V178" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 176h12l-6 10Z" fill="#49617b"/>
+<rect x="66.0" y="186" width="868" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="216" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">Prefill   ·   执行 40 层，缓存提示词的状态，根据末位 logits 采样 y1</text>
+<path d="M500 232 V256" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 254h12l-6 10Z" fill="#49617b"/>
+<rect x="24" y="264" width="952" height="786" fill="#fbfcff" stroke="#b9cce0" stroke-width="1.6" rx="16"/>
+<text x="500.0" y="298" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#132d47">交接边界   ·   缓存覆盖提示词，尚未包含 y1</text>
+<text x="164" y="353" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#49617b">P 端生成</text>
+<text x="500" y="353" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#49617b">传输或共享的数据</text>
+<text x="836" y="353" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#49617b">D 端恢复</text>
+<rect x="44.5" y="381" width="237" height="94" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="163" y="417" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">QSA ×10</text>
+<text x="163" y="451" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">逐位置的主 K、V</text>
+<rect x="333.0" y="381" width="334" height="94" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="417" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">全部历史 K/V</text>
+<text x="500" y="451" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">BF16   ·   640 MiB</text>
+<rect x="718.5" y="381" width="237" height="94" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="837" y="417" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">主 KV 缓存</text>
+<text x="837" y="451" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">供后续查询读取</text>
+<path d="M282 428 H325" fill="none" stroke="#1558ab" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 422v12l10 -6Z" fill="#1558ab"/>
+<path d="M667 428 H710" fill="none" stroke="#1558ab" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M708 422v12l10 -6Z" fill="#1558ab"/>
+<rect x="44.5" y="491" width="237" height="94" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="163" y="527" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">QSA 索引器 ×10</text>
+<text x="163" y="561" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">每 4 个位置合为一块</text>
+<rect x="333.0" y="491" width="334" height="94" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="527" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">块索引键 + 未满块状态</text>
+<text x="500" y="561" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">BF16   ·   20 MiB，尾块为空</text>
+<rect x="718.5" y="491" width="237" height="94" fill="#e3efff" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="837" y="527" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#1558ab">历史块索引</text>
+<text x="837" y="561" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">每步重新选块</text>
+<path d="M282 538 H325" fill="none" stroke="#1558ab" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 532v12l10 -6Z" fill="#1558ab"/>
+<path d="M667 538 H710" fill="none" stroke="#1558ab" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M708 532v12l10 -6Z" fill="#1558ab"/>
+<rect x="44.5" y="601" width="237" height="94" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="163" y="637" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">GDN ×30</text>
+<text x="163" y="671" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">每头的最新矩阵</text>
+<rect x="333.0" y="601" width="334" height="94" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="637" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">递归状态 S</text>
+<text x="500" y="671" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">FP32   ·   60 MiB</text>
+<rect x="718.5" y="601" width="237" height="94" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="837" y="637" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">递归记忆</text>
+<text x="837" y="671" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">衰减、修正与读取</text>
+<path d="M282 648 H325" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 642v12l10 -6Z" fill="#007362"/>
+<path d="M667 648 H710" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M708 642v12l10 -6Z" fill="#007362"/>
+<rect x="44.5" y="711" width="237" height="94" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="163" y="747" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">GDN ×30</text>
+<text x="163" y="781" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">最近的投影输入</text>
+<rect x="333.0" y="711" width="334" height="94" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="747" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">短卷积窗口 C</text>
+<text x="500" y="781" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">BF16   ·   4 列共 1.875 MiB</text>
+<rect x="718.5" y="711" width="237" height="94" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="837" y="747" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">卷积历史</text>
+<text x="837" y="781" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">追加当前输入</text>
+<path d="M282 758 H325" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 752v12l10 -6Z" fill="#007362"/>
+<path d="M667 758 H710" fill="none" stroke="#007362" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M708 752v12l10 -6Z" fill="#007362"/>
+<rect x="44.5" y="821" width="237" height="94" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="163" y="857" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">第 2 层 PLE</text>
+<text x="163" y="891" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">局部序列信息</text>
+<rect x="333.0" y="821" width="334" height="94" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="857" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">最近 2 个 ID + 卷积历史</text>
+<text x="500" y="891" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">BF16   ·   9 列约 144 KiB</text>
+<rect x="718.5" y="821" width="237" height="94" fill="#fff0dd" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="837" y="857" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#ad550d">二元组与三元组</text>
+<text x="837" y="891" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">继续查表与卷积</text>
+<path d="M282 868 H325" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 862v12l10 -6Z" fill="#ad550d"/>
+<path d="M667 868 H710" fill="none" stroke="#ad550d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M708 862v12l10 -6Z" fill="#ad550d"/>
+<rect x="44.5" y="931" width="237" height="94" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="163" y="967" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">请求与采样状态</text>
+<text x="163" y="1001" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">首个输出 y1</text>
+<rect x="333.0" y="931" width="334" height="94" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="967" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">y1、长度、位置与缓存映射</text>
+<text x="500" y="1001" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">按需附带采样和停止条件</text>
+<rect x="718.5" y="931" width="237" height="94" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="837" y="967" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">对齐请求边界</text>
+<text x="837" y="1001" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="18" fill="#132d47">下一输入为 y1</text>
+<path d="M282 978 H325" fill="none" stroke="#132d47" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M323 972v12l10 -6Z" fill="#132d47"/>
+<path d="M667 978 H710" fill="none" stroke="#132d47" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M708 972v12l10 -6Z" fill="#132d47"/>
+<path d="M500 1050 V1074" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 1072h12l-6 10Z" fill="#49617b"/>
+<rect x="93.5" y="1082" width="813" height="46" fill="#eef2f7" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="1112" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#132d47">Decode   ·   确认状态就绪，把 y1 作为第 32,769 个位置的输入</text>
+<path d="M500 1128 V1150" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 1148h12l-6 10Z" fill="#49617b"/>
+<rect x="93.5" y="1158" width="813" height="46" fill="#dbf5ef" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="1188" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#007362">更新 GDN、PLE 和 QSA 状态   →   计算 logits   →   采样 y2</text>
+<path d="M500 1204 V1226" fill="none" stroke="#49617b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M494 1224h12l-6 10Z" fill="#49617b"/>
+<rect x="158.0" y="1234" width="684" height="46" fill="#132d47" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="500" y="1264" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="white">以 y2 为下一输入，重复解码直至满足停止条件</text>
+<text x="500" y="1324" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="19" fill="#49617b">交接状态约 722 MiB，按全部复制估算。复用已有缓存或使用共享存储时，实际传输量会变化。</text>
+<text x="500" y="1363" font-family="Arial, PingFang SC, Arial, sans-serif" text-anchor="middle" font-weight="400" font-size="19" fill="#49617b">无需逐请求搬运模型权重、完整 n-gram 表、全部中间激活或四路残差历史。</text>
+</svg>
